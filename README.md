@@ -41,6 +41,17 @@ Voice uses ElevenLabs Scribe v3 for submitted recordings and Flash v2.5 for spok
 
 Responses use guided English commands and sample contacts, not an open-ended chat model. Use the contact picker for names the app may mishear. Work-only mode blocks personal briefings and notes. The app does not store recordings on disk. Resetting the demo clears local notes but cannot recall data already sent to ElevenLabs.
 
+### My contacts · persistent memory
+
+1. Open **My contacts → New contact → Dictate details**. Try a fictional example such as “I met Sam Lee at Atlas. Sam likes sailing, has a birthday on June 23, and I promised a proposal next Friday.”
+2. Use **Append to notes** and fill the name and dates yourself, or choose **Suggest fields with OpenAI**. Optional extraction requires a separate OpenAI API key with billing enabled. Add `OPENAI_API_KEY` to the private `.env` and restart. Only choose Suggest if you have permission to send the transcript to OpenAI. It uses the Responses API with structured output and store disabled. Check dates and names for mistakes.
+3. Confirm permission and approve the fields. The raw input is discarded. Suggestions populate empty fields only. You can also transfer a demo draft with **Review for My contacts**.
+4. Restart the server. Open **My contacts** and select **Hear brief**. Review the exact text before sending it to ElevenLabs. The saved directory stays separate from the fictional demo picker.
+5. Reminders appear in the address book when opened, with a due marker on page load. Birthdays recur annually (March 1 for leap-day birthdays in ordinary years). One open commitment per contact. **Done** clears it. No background notifications.
+6. **Review** lets you edit or delete. Discarding a draft never writes it. The activity view shows the last 50 changes. The local audit table retains timestamps, event types and opaque IDs after deletion, without note text.
+
+**Local prototype.** Use fictional data. SQLite stores approved fields in `~/.rapport/contacts.sqlite` outside the checkout, in a user-only directory. This file is not encrypted by the app. Other processes running as your user may read it. There is no multi-user authentication. Never expose the server or commit local data. Deleting a record cannot remove copies in device backups or from external providers. Demo reset and refreshing clear temporary demo notes only.
+
 ### Explore the briefing
 
 - Try the hallway conversation, thank a mentor or tell Jordan the scarf he asked about is back in stock.
@@ -64,4 +75,4 @@ Run `npm test` for scenario checks and SDK requests against a local mock. Tests 
 
 ## What comes next
 
-Test whether people keep more promises and spend less time preparing. Before using real data, add consent and deletion controls, secure storage and source-backed AI suggestions with human review.
+Test whether people keep more promises and spend less time preparing. Before using real data, add encrypted storage, authentication, retention controls and a review of provider data handling.
