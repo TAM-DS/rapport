@@ -13,7 +13,7 @@
       $(id).disabled=busy
     $('sendChat').disabled=busy||!enabled
     $('chatMic').disabled=busy||!enabled
-    $('sendChat').textContent=busy?'Thinking…':'Ask Alistair'
+    $('sendChat').textContent=busy?'Thinking…':'Ask Giles'
   }
   async function updateUsage(){
     const key=generation
@@ -25,7 +25,7 @@
       $('usage').textContent='OpenAI today (UTC) · '+(data.inputs+data.outputs).toLocaleString()+
         ' tokens · '+dollars(data.estimate)+' estimated of '+dollars(data.limit)+
         (data.held?' · '+dollars(data.held)+' reserved':'')+' · ElevenLabs separate'
-      if(!enabled)notice('Add OPENAI_API_KEY to your private .env and restart Alistair. Guided voice still works.')
+      if(!enabled)notice('Add OPENAI_API_KEY to your private .env and restart Giles. Guided voice still works.')
     }catch{
       if(key===generation)notice('Start the updated local server and reopen this window.')
     }finally{if(key===generation&&!pending)controls(false)}
