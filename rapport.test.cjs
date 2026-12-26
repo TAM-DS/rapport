@@ -43,7 +43,7 @@ assert.match($('app').innerHTML,/Frankie/);
 resetDemo();
 assert.equal(log.length,0);
 `, context);
-console.log('Rapport scenario tests passed');
+console.log('Alistair scenario tests passed');
 
 for (const file of ['voice.js','workspace.js']) {
   vm.runInContext(fs.readFileSync(file,'utf8'),context)

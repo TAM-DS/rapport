@@ -99,7 +99,7 @@ function setupVoice(){
     request=new AbortController()
     const res=await fetch('/voice/'+route,{method:'POST',body,signal:request.signal,
       headers:{'Content-Type':type,'X-Rapport':'voice'}})
-    if(!res.ok)throw Error(res.status===502||res.status===429?await res.text():'Check the Rapport server and recording format.')
+    if(!res.ok)throw Error(res.status===502||res.status===429?await res.text():'Check the Alistair server and recording format.')
     return res
   }
   async function processTurn(token,blob){
