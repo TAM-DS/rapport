@@ -1,6 +1,8 @@
 # ∞ Rapport
 **Remember what matters.**
 
+> **2027 is all about voice. Prompting is so 2026.**
+
 We’re all selling something. A product, an idea, or a chance to prove ourselves.
 
 You’ve rehearsed your pitch. Then you run into the CFO on the way to coffee. Last week she told you her daughter’s soccer team was one win away from first place. This morning she shared the result.
