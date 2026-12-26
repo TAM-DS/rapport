@@ -13,7 +13,7 @@
       $(id).disabled=busy
     $('sendChat').disabled=busy||!enabled
     $('chatMic').disabled=busy||!enabled
-    $('sendChat').textContent=busy?'Thinking…':'Ask Giles'
+    $('sendChat').textContent=busy?'Thinking…':'Ask '+assistant.current.name
   }
   async function updateUsage(){
     const key=generation
@@ -25,7 +25,7 @@
       $('usage').textContent='OpenAI today (UTC) · '+(data.inputs+data.outputs).toLocaleString()+
         ' tokens · '+dollars(data.estimate)+' estimated of '+dollars(data.limit)+
         (data.held?' · '+dollars(data.held)+' reserved':'')+' · ElevenLabs separate'
-      if(!enabled)notice('Add OPENAI_API_KEY to your private .env and restart Giles. Guided voice still works.')
+      if(!enabled)notice('Add OPENAI_API_KEY to your private .env and restart Zenisen. Guided voice still works.')
     }catch{
       if(key===generation)notice('Start the updated local server and reopen this window.')
     }finally{if(key===generation&&!pending)controls(false)}
@@ -105,7 +105,7 @@
       const res=await fetch('/memory',{method:'POST',signal:pending.signal,
         headers:{'Content-Type':'application/json','X-Rapport':'memory'},
         body:JSON.stringify({action:'ask',confirmed:true,today:addressBook.day(),
-          mode:$('purpose').value,tone:$('chatTone').value,question:text,history:turns,context:box.value})})
+          assistantName:assistant.current.name,mode:$('purpose').value,tone:$('chatTone').value,question:text,history:turns,context:box.value})})
       if(!res.ok)throw Error(await res.text()||'Request declined. Try a shorter question.')
       const {reply}=await res.json()
       if(key!==generation)return
@@ -131,7 +131,7 @@
     enabled=false
     $('usage').textContent='Checking daily budget…'
     $('purpose').value='Ask'
-    $('chatTone').selectedIndex=mine?0:[1,0,2][state[i]?.tone??(i===1?2:1)]
+    $('chatTone').value=assistant.current.personality
     question.placeholder=hints.Ask
     panel.showModal()
     setChoices(i)
