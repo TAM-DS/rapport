@@ -1,5 +1,5 @@
-# ∞ Rapport
-**Remember what matters.**
+# ∞ Alistair
+*Remember what matters.*
 
 > **2027 is all about voice. Prompting is so 2026.**
 
@@ -11,13 +11,13 @@ You’ve rehearsed your pitch. Then you run into the CFO on the way to coffee. L
 
 Give her time to tell you. The budget proposal can wait.
 
-That’s Rapport.
+That’s why I built Alistair.
 
 ## Why I built this
 
 I sent 200 New Year’s cards with personal notes. Behind them was a spreadsheet of details that mattered to me, right down to knowing which card should end with “Hugs to Frankie.”
 
-Rapport helps people remember what someone shared, follow through on a promise and find their own words. It’s for job seekers, mentors, founders, teammates and sales professionals.
+Alistair helps people remember what someone shared, follow through on a promise and find their own words. It’s for job seekers, mentors, founders, teammates and sales professionals.
 
 ## Try the prototype
 
@@ -31,7 +31,7 @@ npm test
 npm start
 ```
 
-Open [Rapport on this computer](http://127.0.0.1:8787). In Demo Workspace, click **Talk to Alistair** and pick a fictional contact. Each turn starts with **Start talking** and ends with **Stop & submit** or a 30-second cutoff. Cancel before submission to discard a recording. The first recording requires microphone permission.
+Open [Alistair on this computer](http://127.0.0.1:8787). In Demo Workspace, click **Talk to Alistair** and pick a fictional contact. Each turn starts with **Start talking** and ends with **Stop & submit** or a 30-second cutoff. Cancel before submission to discard a recording. The first recording requires microphone permission.
 
 1. Say “Brief me on Elena.” Then try “What should I say?” for an opener.
 2. Say “Remember that I promised a proposal Friday.” Check the contact and edit the transcript before saving. Discard it if the contact is wrong.
@@ -51,7 +51,7 @@ Keep your existing ElevenLabs key. Add `OPENAI_API_KEY` to your private `.env` i
 4. Type or dictate. Review the transcription before pressing **Ask Alistair**, or enable **Voice turns** to submit dictated questions and play answers automatically. ElevenLabs receives your submitted recordings and text played aloud. Voice turns switch off when you change context.
 5. OpenAI receives the question, selected context, local date, mode, tone and up to three previous exchanges. The Responses API uses `store: false`. The app keeps chat in the dialog only. Changing shared text or closing the dialog clears chat. Closing cannot recall submitted requests. Responses are suggestions and may be wrong. The model cannot contact people, change the database, schedule reminders or look up live events.
 
-**Estimated spending controls.** Set `RAPPORT_DAILY_USD=0.25` in `.env` to use the default daily allowance, or change it and restart. Zero blocks OpenAI calls. Extraction and conversation share a local SQLite ledger. It tracks tokens and reservations by UTC day without prompts or answers. Requests reserve an estimate based on payload bytes plus overhead and the output limit. Failed requests with uncertain billing keep their reservation for the day. Counts use [GPT-4.1 mini standard rates](https://developers.openai.com/api/docs/models/gpt-4.1-mini) of $0.40 per million input tokens and $1.60 per million output tokens, ignoring cache discounts. This local estimate excludes ElevenLabs and other applications. Check your provider dashboard for actual charges.
+**Estimated spending controls.** Set `ALISTAIR_DAILY_USD=0.25` in `.env` to use the default daily allowance, or change it and restart. Zero blocks OpenAI calls. Extraction and conversation share a local SQLite ledger. It tracks tokens and reservations by UTC day without prompts or answers. Requests reserve an estimate based on payload bytes plus overhead and the output limit. Failed requests with uncertain billing keep their reservation for the day. Counts use [GPT-4.1 mini standard rates](https://developers.openai.com/api/docs/models/gpt-4.1-mini) of $0.40 per million input tokens and $1.60 per million output tokens, ignoring cache discounts. This local estimate excludes ElevenLabs and other applications. Check your provider dashboard for actual charges.
 
 ### My contacts · persistent memory
 
@@ -97,3 +97,7 @@ Test whether people keep more promises and spend less time preparing. Before usi
 - **Talk to Alistair** supports “Alistair, Jordan Bell, quickly” in the demo. In My Workspace, say “Brief me on Sam” with a unique saved first name, or dictate details to start a new contact. Review everything before saving.
 - **Elevator Mode** previews a brief with 15, 30 or 60 second targets. Actual speech duration varies. Play sends the preview to ElevenLabs. Waveform animation indicates activity and respects reduced motion.
 - **Discretion** hides personal context and drafts in the briefing and restricts audio. Names and counts can remain visible. This is a presentation option, not an access control. A deliberate review of a demo note can still create a new saved contact after approval.
+
+### Existing installations
+
+Keep your current checkout, private `.env`, and `~/.rapport/contacts.sqlite` in place. Alistair continues to use your existing contacts, browser preferences and cost ledger. The older `RAPPORT_DAILY_USD` setting still works. If both names are set, `ALISTAIR_DAILY_USD` takes precedence.
