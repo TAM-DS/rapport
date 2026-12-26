@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const elements = {};
 const context = vm.createContext({
+  assistant:{current:{name:'Reginald'},ending:'Shall we begin?'},
   assert, innerWidth: 1200,
   document: {getElementById: id => elements[id] ??= {value:''}}
 });
@@ -43,7 +44,7 @@ assert.match($('app').innerHTML,/Frankie/);
 resetDemo();
 assert.equal(log.length,0);
 `, context);
-console.log('Giles scenario tests passed');
+console.log('Zenisen scenario tests passed');
 
 for (const file of ['voice.js','workspace.js']) {
   vm.runInContext(fs.readFileSync(file,'utf8'),context)
@@ -51,7 +52,7 @@ for (const file of ['voice.js','workspace.js']) {
 vm.runInContext(`
 assert.match(greeting(),/8 relationships need your attention. 2 outstanding commitments/)
 assert.match(welcome(new Date(2027,0,4,9),'Tracy',8,2,true),/Good morning, Tracy/)
-assert.match(answer('Giles, Jordan Bell, quickly',0).reply,/scarf/)
+assert.match(answer('Reginald, Jordan Bell, quickly',0).reply,/scarf/)
 for(const seconds of [15,30,60]){
   for(let i=0;i<people.length;i++)assert.ok(demoBrief(i,seconds).split(/\\s+/).length<=2*seconds)
 }
