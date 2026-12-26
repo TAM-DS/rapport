@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>∞ Giles · Remember what matters.</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>∞ Zenisen · Remember what matters.</title>
 <style>
 :root{--ink:#1c1c1c;--line:#d6d6d6;--orange:#e84a10;--coffee:#4a2c2a;--paper:#f7f6f4;--dark-text:#100804}
 
@@ -136,24 +136,34 @@ button.primary:hover,#bookOpen:hover{background:var(--ink);color:white}
 .person em{color:var(--coffee)}
 button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 @media(max-width:600px){header strong{font-size:23px}header strong i{font-size:32px}#command h1{font-size:17px}#command small{font-size:13px}#talk{padding:10px 8px}}
+#assistantSettings{font-size:13px;max-width:100%;overflow-wrap:anywhere;background:#fff;border:1px solid var(--edge);color:var(--coffee)}
+#personalize{width:min(94vw,480px);max-height:92dvh;background:#fff;color:var(--ink);border:0;border-radius:20px;padding:22px}
+#personalize::backdrop{background:#1c1c1c99}
+#personalize label,#voiceDisclosure{display:block;margin:12px 0;font-size:14px}
+#personalize input,#personalize select{display:block;width:100%;margin:5px 0 0;padding:10px;background:var(--paper);color:var(--ink);border:1px solid #aaa;border-radius:9px}
+#personalize h2{font: bold 26px Georgia;margin:0}
+#sampleLine{background:var(--coffee);color:white;font:19px/1.35 Georgia;border-radius:12px;border-left:4px solid var(--orange);padding:16px;overflow-wrap:anywhere}
+#assistantStatus{margin:12px 0;color:var(--coffee)}
+#talkName,#voiceTitle,#aiTitle,#quickTitle,#chatStart,#sendChat{overflow-wrap:anywhere;min-width:0}
+#talkName{max-width:16ch}
 </style>
-<header><strong><i>∞</i> Giles</strong>
+<header><strong><i>∞</i> Zenisen</strong>
 <select id=space aria-label="Workspace"><option value=demo>Demo Workspace</option><option value=mine>My Workspace</option></select>
-<nav id=nav></nav><label id=tools><input type=checkbox id=quiet>Discretion</label>
+<button id=assistantSettings>Assistant · Reginald</button><nav id=nav></nav><label id=tools><input type=checkbox id=quiet>Discretion</label>
 <button class=primary id=bookOpen hidden>My contacts</button></header>
 <main>
 <section id=command>
 <div><h1 id=dayTitle>Your briefing</h1><small><em>Remember what matters.</em></small></div>
 <div id=filters role=group aria-label="Filter people"></div>
-<div class=triggers><button id=talk><span id=barWave class=wave aria-hidden=true></span>Talk to Giles</button><button id=hello>Hear my greeting</button></div>
+<div class=triggers><button id=talk><span id=barWave class=wave aria-hidden=true></span>Talk to <span id=talkName>Reginald</span></button><button id=hello>Hear my greeting</button></div>
 </section>
 <div id=app></div>
 <footer class=row><button id=setName>Greeting name</button><small id=scope></small><button id=reset onclick="resetDemo()">Reset demo</button></footer></main>
 <dialog id=quick aria-labelledby=quickTitle>
-<div class=row><h2 id=quickTitle>Giles’s briefing</h2><button onclick="$('quick').close()">Close</button></div>
+<div class=row><h2 id=quickTitle>Reginald’s briefing</h2><button onclick="$('quick').close()">Close</button></div>
 <label>Length <select id=length><option value=15>Elevator · 15s</option><option value=30>Hallway · 30s</option><option value=60>Executive · 60s</option></select></label>
 <p id=preview></p>
-<small>Approximate length. Playback sends the displayed text to ElevenLabs.</small>
+<small>Approximate length. Only ElevenLabs voices send the displayed text to ElevenLabs.</small>
 <p><button class=primary id=playQuick>Play briefing</button></p>
 </dialog>
 <dialog id=book aria-labelledby=bookTitle>
@@ -182,7 +192,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 <button class=primary id=savePerson>Approve &amp; save</button> <button type=button id=cancelPerson>Discard</button> <button type=button id=deletePerson>Delete contact</button>
 </form></dialog>
 <dialog id=conversation aria-labelledby=aiTitle>
-<div class=row><h2 id=aiTitle>Ask Giles</h2><button id=endChat>Close</button></div>
+<div class=row><h2 id=aiTitle>Ask Reginald</h2><button id=endChat>Close</button></div>
 <div class="actions choices">
 <label>Mode <select id=purpose><option>Ask</option><option>Brief</option><option>Rehearse</option></select></label>
 <label>Tone <select id=chatTone><option>Friendly</option><option>Professional</option><option>Playful</option></select></label>
@@ -190,28 +200,42 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 <label>Share with OpenAI <select id=scopeAI></select></label>
 <details id=inspect><summary id=contextSummary>Review context</summary>
 <textarea id=contextText aria-label="Context sent to OpenAI" maxlength=4800></textarea>
-<small>Remove anything you don’t want to share. Changing context clears this conversation.</small></details>
+<small>The assistant name is included. Remove anything you don’t want to share. Changing context clears this conversation.</small></details>
 <div id=thread aria-live=polite></div>
 <label id=askLabel>Question<textarea id=question maxlength=1200></textarea></label>
 <div class=actions>
-<button id=chatMic>● Dictate</button><button id=sendChat class=primary>Ask Giles</button>
+<button id=chatMic>● Dictate</button><button id=sendChat class=primary>Ask Reginald</button>
 <button hidden id=replay>Hear reply</button><button id=clearChat>Clear</button></div>
 <p role=status id=chatError></p>
 <small id=usage></small>
 <label><input id=autoTurn type=checkbox>Voice turns · Ask and read aloud after dictation</label>
-<small>OpenAI receives your question, chosen context and up to three prior exchanges. ElevenLabs receives submitted audio and replies you play. Check suggestions before acting. Nothing is sent to contacts.</small>
+<small>OpenAI receives the assistant name, your question, chosen context and up to three prior exchanges. ElevenLabs receives submitted audio and text played with ElevenLabs voices. Check suggestions before acting. Nothing is sent to contacts.</small>
 
 </dialog>
 <dialog id="voice" aria-labelledby="voiceTitle">
-<div class=row><h2 id=voiceTitle>Talk to Giles</h2><button id=closeVoice>Close</button></div>
-<button hidden id=chatStart class=primary>Ask Giles · OpenAI</button> <span class=wave id=voiceWave aria-hidden=true></span>
+<div class=row><h2 id=voiceTitle>Talk to Reginald</h2><button id=closeVoice>Close</button></div>
+<button hidden id=chatStart class=primary>Ask Reginald · OpenAI</button> <span class=wave id=voiceWave aria-hidden=true></span>
 <label id=aboutWho>About <select id=who></select></label>
-<p id=examples>Try “Giles, Elena, quickly”, “What should I say?” or “Remember that I promised a proposal Friday.”</p>
-<p id=voiceHelp></p><small>Recording stops after 30 seconds. ElevenLabs receives submitted audio and spoken reply text. Voice uses API credits.</small>
+<p id=examples>Try “Reginald, Elena, quickly”, “What should I say?” or “Remember that I promised a proposal Friday.”</p>
+<p id=voiceHelp></p><small>Recording stops after 30 seconds. ElevenLabs receives submitted audio and text played with ElevenLabs voices. Voice uses API credits.</small>
 <div class=actions><button id=mic>● Start talking</button><button id=readBrief>Hear briefing</button><button hidden id=cancelTurn>Cancel</button></div>
 <div role=status id=voiceState></div><p id=heard></p>
 <div id=reply hidden></div><audio id=player controls hidden></audio>
 <div hidden id=review><label>Review note for <b id=target></b><textarea id=note maxlength=450></textarea></label>
 <button class=primary id=saveNote>Save for this session</button> <button id=keepNote>Review for My contacts</button> <button id=discard>Discard</button></div>
 <details id=sessionNotes><summary>Session notes</summary><div id=memory></div><button id=forget>Clear these notes</button></details>
-</dialog><script src="app.js"></script><script src="voice.js"></script><script src="book.js"></script><script src="workspace.js"></script><script src="conversation.js"></script></html>
+</dialog><dialog id=personalize aria-labelledby=settingsTitle>
+<form id=assistantForm>
+<div class=row><h2 id=settingsTitle>Your assistant</h2><button type=button id=cancelSettings>Cancel</button></div>
+<label>Assistant name<input id=assistantName required maxlength=24 autocomplete=off></label>
+<label>Personality<select id=personality><option>Friendly</option><option>Professional</option><option>Playful</option></select></label>
+<label>Accent<select id=accent></select></label>
+<label>Voice<select id=voiceChoice></select></label>
+<button type=button id=loadVoices>Load my ElevenLabs voices</button>
+<p id=sampleLine></p>
+<button type=button id=hearSample>Hear preview</button>
+<small id=voiceDisclosure>Accents depend on installed English voices and your ElevenLabs library. ElevenLabs previews send the sample text and use credits. Your assistant name is shared when you ask OpenAI.</small>
+<div role=status id=assistantStatus></div>
+<div class=row><button type=button id=restoreSettings>Restore defaults</button><button class=primary>Save assistant</button></div>
+</form></dialog>
+<script src="assistant.js"></script><script src="app.js"></script><script src="voice.js"></script><script src="book.js"></script><script src="workspace.js"></script><script src="conversation.js"></script></html>
