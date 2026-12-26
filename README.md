@@ -41,6 +41,18 @@ Voice uses ElevenLabs Scribe v3 for submitted recordings and Flash v2.5 for spok
 
 Responses use guided English commands and sample contacts, not an open-ended chat model. Use the contact picker for names the app may mishear. Work-only mode blocks personal briefings and notes. The app does not store recordings on disk. Resetting the demo clears local notes but cannot recall data already sent to ElevenLabs.
 
+### Ask Alistair · optional OpenAI conversation
+
+Keep your existing ElevenLabs key. Add `OPENAI_API_KEY` to your private `.env` if you have API access and restart with `npm start`. Keep keys off GitHub. Guided voice and the address book also work without OpenAI.
+
+1. Open **Talk to Alistair → Ask Alistair · OpenAI**. Use fictional data. Discretion hides this feature.
+2. Review the text under **Share with OpenAI**. My Workspace starts with no data shared. Choose a single saved contact or a list of open commitments. The list contains names, promises and dates, ordered by due date and limited to 4,800 characters. Check the displayed count. The demo uses sample records.
+3. Choose **Ask**, **Brief** or **Rehearse**. Try “Who should I follow up with first and why?” or “Play a CFO evaluating my pitch. Ask one hard question at a time.”
+4. Type or dictate. Review the transcription before pressing **Ask Alistair**, or enable **Voice turns** to submit dictated questions and play answers automatically. ElevenLabs receives your submitted recordings and text played aloud. Voice turns switch off when you change context.
+5. OpenAI receives the question, selected context, local date, mode, tone and up to three previous exchanges. The Responses API uses `store: false`. The app keeps chat in the dialog only. Changing shared text or closing the dialog clears chat. Closing cannot recall submitted requests. Responses are suggestions and may be wrong. The model cannot contact people, change the database, schedule reminders or look up live events.
+
+**Estimated spending controls.** Set `RAPPORT_DAILY_USD=0.25` in `.env` to use the default daily allowance, or change it and restart. Zero blocks OpenAI calls. Extraction and conversation share a local SQLite ledger. It tracks tokens and reservations by UTC day without prompts or answers. Requests reserve an estimate based on payload bytes plus overhead and the output limit. Failed requests with uncertain billing keep their reservation for the day. Counts use [GPT-4.1 mini standard rates](https://developers.openai.com/api/docs/models/gpt-4.1-mini) of $0.40 per million input tokens and $1.60 per million output tokens, ignoring cache discounts. This local estimate excludes ElevenLabs and other applications. Check your provider dashboard for actual charges.
+
 ### My contacts · persistent memory
 
 1. Switch to **My Workspace** and open **+ New contact → Dictate details**. Try a fictional example such as “I met Sam Lee at Atlas. Sam likes sailing, has a birthday on June 23, and I promised a proposal next Friday.”

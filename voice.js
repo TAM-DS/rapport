@@ -80,12 +80,13 @@ function setupVoice(){
     const personal=globalThis.inPersonal?.()
     $('who').replaceChildren()
     if(!personal)people.forEach(([name],i)=>who.add(new Option(name,i)))
+    $('chatStart').hidden=!!(spoken||quiet||receive&&receive!==personalRequest)
     capture=receive
     spoken=brief
     for(const key of ['aboutWho','examples','sessionNotes','readBrief'])$(key).hidden=!!(capture||spoken)
     $('sessionNotes').hidden=!!(capture||spoken||quiet)
     $('examples').textContent=personal?'':'Try “Alistair, Jordan Bell, quickly”, “What should I say?” or “Remember that I promised a proposal Friday.”'
-    $('voiceHelp').textContent=spoken?'':personal&&capture?'Say “Brief me on” and a saved first name, or dictate new details for review.':''
+    $('voiceHelp').textContent=receive&&receive!==personalRequest?'Dictate a short message.':spoken?'':personal&&capture?'Say “Brief me on” and a saved first name, or dictate new details for review.':''
     mic.hidden=!!spoken
     $('voiceTitle').textContent=capture?(personal?'Talk to Alistair':'Dictate details'):spoken?'Your briefing':'Talk to Alistair'
     who.value=String(id)

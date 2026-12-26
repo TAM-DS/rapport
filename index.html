@@ -85,6 +85,32 @@ dialog::backdrop{background:#171e6799}
  #list,#personalList{max-height:26vh}
 }
 @media(max-width:360px){#barWave{display:none}#filters button{font-size:10px}}
+
+#conversation{width:min(95vw,620px)}
+#conversation label{display:block;font-size:14px;color:#334155;font-weight:600}
+#conversation select{max-width:100%;margin:5px 0}
+@media(max-width:600px){
+ #conversation{padding:16px}
+ #conversation .actions:first-of-type{display:grid}
+ #conversation .choices{display:grid;grid-template-columns:1fr 1fr}
+ #conversation .choices select{display:block;width:100%;padding:9px 5px}
+ #conversation #scopeAI{width:100%;padding:9px}
+ #conversation #contextText{min-height:104px}
+ #conversation #usage{font-weight:600;color:#1d4ed8}
+ #conversation .actions button{padding:10px;font-size:13px}
+}
+#conversation textarea{min-height:68px;margin:6px 0}
+#conversation input[type=checkbox]{width:auto;margin:0 6px 0 0}
+#conversation .turn{padding:12px 15px;border-radius:12px;margin:8px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+#conversation .userText{background:#dbeafe;margin-left:12%}
+#conversation .response{background:#d1fae5;margin-right:6%}
+#thread{max-height:25vh;overflow:auto}
+#chatError{color:#991b1b}
+#usage{margin-top:12px;display:block}
+#conversation details{margin:8px 0}
+#chatStart{margin:8px 0}
+#conversation .actions{gap:7px}
+#conversation button{margin:3px 0}
 </style>
 <header><strong><i>∞</i> Rapport</strong>
 <select id=space aria-label="Workspace"><option value=demo>Demo Workspace</option><option value=mine>My Workspace</option></select>
@@ -130,9 +156,30 @@ dialog::backdrop{background:#171e6799}
 <small>The transcript is discarded. Only the fields below it are saved.</small>
 <button class=primary id=savePerson>Approve &amp; save</button> <button type=button id=cancelPerson>Discard</button> <button type=button id=deletePerson>Delete contact</button>
 </form></dialog>
+<dialog id=conversation aria-labelledby=aiTitle>
+<div class=row><h2 id=aiTitle>Ask Alistair</h2><button id=endChat>Close</button></div>
+<div class="actions choices">
+<label>Mode <select id=purpose><option>Ask</option><option>Brief</option><option>Rehearse</option></select></label>
+<label>Tone <select id=chatTone><option>Friendly</option><option>Professional</option><option>Playful</option></select></label>
+</div>
+<label>Share with OpenAI <select id=scopeAI></select></label>
+<details id=inspect><summary id=contextSummary>Review context</summary>
+<textarea id=contextText aria-label="Context sent to OpenAI" maxlength=4800></textarea>
+<small>Remove anything you don’t want to share. Changing context clears this conversation.</small></details>
+<div id=thread aria-live=polite></div>
+<label id=askLabel>Question<textarea id=question maxlength=1200></textarea></label>
+<div class=actions>
+<button id=chatMic>● Dictate</button><button id=sendChat class=primary>Ask Alistair</button>
+<button hidden id=replay>Hear reply</button><button id=clearChat>Clear</button></div>
+<p role=status id=chatError></p>
+<small id=usage></small>
+<label><input id=autoTurn type=checkbox>Voice turns · Ask and read aloud after dictation</label>
+<small>OpenAI receives your question, chosen context and up to three prior exchanges. ElevenLabs receives submitted audio and replies you play. Check suggestions before acting. Nothing is sent to contacts.</small>
+
+</dialog>
 <dialog id="voice" aria-labelledby="voiceTitle">
 <div class=row><h2 id=voiceTitle>Talk to Alistair</h2><button id=closeVoice>Close</button></div>
-<span class=wave id=voiceWave aria-hidden=true></span>
+<button hidden id=chatStart class=primary>Ask Alistair · OpenAI</button> <span class=wave id=voiceWave aria-hidden=true></span>
 <label id=aboutWho>About <select id=who></select></label>
 <p id=examples>Try “Alistair, Elena, quickly”, “What should I say?” or “Remember that I promised a proposal Friday.”</p>
 <p id=voiceHelp></p><small>Recording stops after 30 seconds. ElevenLabs receives submitted audio and spoken reply text. Voice uses API credits.</small>
@@ -142,4 +189,4 @@ dialog::backdrop{background:#171e6799}
 <div hidden id=review><label>Review note for <b id=target></b><textarea id=note maxlength=450></textarea></label>
 <button class=primary id=saveNote>Save for this session</button> <button id=keepNote>Review for My contacts</button> <button id=discard>Discard</button></div>
 <details id=sessionNotes><summary>Session notes</summary><div id=memory></div><button id=forget>Clear these notes</button></details>
-</dialog><script src="app.js"></script><script src="voice.js"></script><script src="book.js"></script><script src="workspace.js"></script></html>
+</dialog><script src="app.js"></script><script src="voice.js"></script><script src="book.js"></script><script src="workspace.js"></script><script src="conversation.js"></script></html>
