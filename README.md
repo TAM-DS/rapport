@@ -31,7 +31,7 @@ npm test
 npm start
 ```
 
-Open [Rapport on this computer](http://127.0.0.1:8787). Click **Talk to Rapport** and pick a fictional contact. Each turn starts with **Start talking** and ends with **Stop & submit** or a 30-second cutoff. Cancel before submission to discard a recording. The first recording requires microphone permission.
+Open [Rapport on this computer](http://127.0.0.1:8787). In Demo Workspace, click **Talk to Alistair** and pick a fictional contact. Each turn starts with **Start talking** and ends with **Stop & submit** or a 30-second cutoff. Cancel before submission to discard a recording. The first recording requires microphone permission.
 
 1. Say “Brief me on Elena.” Then try “What should I say?” for an opener.
 2. Say “Remember that I promised a proposal Friday.” Check the contact and edit the transcript before saving. Discard it if the contact is wrong.
@@ -43,11 +43,11 @@ Responses use guided English commands and sample contacts, not an open-ended cha
 
 ### My contacts · persistent memory
 
-1. Open **My contacts → New contact → Dictate details**. Try a fictional example such as “I met Sam Lee at Atlas. Sam likes sailing, has a birthday on June 23, and I promised a proposal next Friday.”
+1. Switch to **My Workspace** and open **+ New contact → Dictate details**. Try a fictional example such as “I met Sam Lee at Atlas. Sam likes sailing, has a birthday on June 23, and I promised a proposal next Friday.”
 2. Use **Append to notes** and fill the name and dates yourself, or choose **Suggest fields with OpenAI**. Optional extraction requires a separate OpenAI API key with billing enabled. Add `OPENAI_API_KEY` to the private `.env` and restart. Only choose Suggest if you have permission to send the transcript to OpenAI. It uses the Responses API with structured output and store disabled. Check dates and names for mistakes.
 3. Confirm permission and approve the fields. The raw input is discarded. Suggestions populate empty fields only. You can also transfer a demo draft with **Review for My contacts**.
-4. Restart the server. Open **My contacts** and select **Hear brief**. Review the exact text before sending it to ElevenLabs. The saved directory stays separate from the fictional demo picker.
-5. Reminders appear in the address book when opened, with a due marker on page load. Birthdays recur annually (March 1 for leap-day birthdays in ordinary years). One open commitment per contact. **Done** clears it. No background notifications.
+4. Restart the server. Open **My Workspace → My contacts** and select **Hear brief**. Review the exact text before sending it to ElevenLabs. The saved directory stays separate from the fictional demo picker.
+5. Reminders appear in My Workspace and in the address book. The Due filter counts people with at least one due reminder. Birthdays recur annually (March 1 for leap-day birthdays in ordinary years). One open commitment per contact. **Done** clears it. No background notifications.
 6. **Review** lets you edit or delete. Discarding a draft never writes it. The activity view shows the last 50 changes. The local audit table retains timestamps, event types and opaque IDs after deletion, without note text.
 
 **Local prototype.** Use fictional data. SQLite stores approved fields in `~/.rapport/contacts.sqlite` outside the checkout, in a user-only directory. This file is not encrypted by the app. Other processes running as your user may read it. There is no multi-user authentication. Never expose the server or commit local data. Deleting a record cannot remove copies in device backups or from external providers. Demo reset and refreshing clear temporary demo notes only.
@@ -76,3 +76,12 @@ Run `npm test` for scenario checks and SDK requests against a local mock. Tests 
 ## What comes next
 
 Test whether people keep more promises and spend less time preparing. Before using real data, add encrypted storage, authentication, retention controls and a review of provider data handling.
+
+## Alistair and the daily briefing
+
+- **Demo Workspace** starts with eight fictional profiles. Click a status filter again to clear it. Approving a draft does not send it or fulfill either of the two sample commitments.
+- **My Workspace** lists only your approved SQLite contacts. Filter by due reminder or open commitment. Open My contacts for the directory, reminders, activity and completion controls. Refresh after a date change.
+- **Hear my greeting** uses the local time and current counts. The demo defaults to Tracy. Set a separate greeting name per workspace in the footer. Workspace choice, greeting names and discretion persist in this browser. No autoplay on startup.
+- **Talk to Alistair** supports “Alistair, Jordan Bell, quickly” in the demo. In My Workspace, say “Brief me on Sam” with a unique saved first name, or dictate details to start a new contact. Review everything before saving.
+- **Elevator Mode** previews a brief with 15, 30 or 60 second targets. Actual speech duration varies. Play sends the preview to ElevenLabs. Waveform animation indicates activity and respects reduced motion.
+- **Discretion** hides personal context and drafts in the briefing and restricts audio. Names and counts can remain visible. This is a presentation option, not an access control. A deliberate review of a demo note can still create a new saved contact after approval.
