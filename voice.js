@@ -62,10 +62,17 @@ function setupVoice(){
     memory()
   }
   globalThis.clearVoice=()=>{notes.clear();resetTurn()}
-  globalThis.openVoice=()=>{
+  let capture,spoken
+  globalThis.openVoice=(receive=null,brief=null)=>{
+    capture=receive
+    spoken=brief
+    for(const key of ['aboutWho','examples','sessionNotes','readBrief'])$(key).hidden=!!(capture||spoken)
+    mic.hidden=!!spoken
+    $('voiceTitle').textContent=capture?'Dictate details':spoken?'Your briefing':'Talk to Rapport'
     who.value=String(id)
     resetTurn()
     dialog.showModal()
+    if(spoken)processTurn(ticket)
     if(location.protocol==='file:')status('Start the local server with npm start and open http://127.0.0.1:8787.')
   }
   async function post(route,body,type){
@@ -85,7 +92,13 @@ function setupVoice(){
         if(token!==ticket)return
         $('heard').textContent='You: '+text
       }
-      const result=answer(text,current())
+      if(capture){
+        if(!text.trim())return status('Nothing heard. Try again.')
+        dialog.close()
+        capture(text)
+        return
+      }
+      const result=spoken?{i:current(),reply:spoken}:answer(text,current())
       who.value=String(result.i)
       memory()
       if(result.draft){
@@ -143,6 +156,11 @@ function setupVoice(){
     }
   }
   $('readBrief').onclick=()=>{resetTurn();processTurn(ticket)}
+  $('keepNote').onclick=()=>{
+    if(!$('note').value.trim())return
+    dialog.close()
+    openBook({name:people[current()][0],role:people[current()][1],notes:$('note').value})
+  }
   $('saveNote').onclick=()=>{
     const note=$('note').value.trim()
     if(!note||note.length>450)return status('Use 1 to 450 characters.')
