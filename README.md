@@ -1,7 +1,11 @@
-# ∞ Alistair
+# ∞ Giles
 *Remember what matters.*
 
-> **2027 is all about voice. Prompting is so 2026.**
+**Your next opportunity might be a 30-second conversation. Be ready for it.**
+
+Giles is a voice assistant for people who want to remember a conversation, keep a promise and arrive prepared for the next meeting.
+
+> 2027 is all about voice. Prompting is so 2026.
 
 We’re all selling something. A product, an idea, or a chance to prove ourselves.
 
@@ -11,13 +15,13 @@ You’ve rehearsed your pitch. Then you run into the CFO on the way to coffee. L
 
 Give her time to tell you. The budget proposal can wait.
 
-That’s why I built Alistair.
+That’s why I built Giles.
 
 ## Why I built this
 
 I sent 200 New Year’s cards with personal notes. Behind them was a spreadsheet of details that mattered to me, right down to knowing which card should end with “Hugs to Frankie.”
 
-Alistair helps people remember what someone shared, follow through on a promise and find their own words. It’s for job seekers, mentors, founders, teammates and sales professionals.
+Giles helps people remember what someone shared, follow through on a promise and find their own words. It’s for job seekers, mentors, founders, teammates and sales professionals.
 
 ## Try the prototype
 
@@ -31,7 +35,7 @@ npm test
 npm start
 ```
 
-Open [Alistair on this computer](http://127.0.0.1:8787). In Demo Workspace, click **Talk to Alistair** and pick a fictional contact. Each turn starts with **Start talking** and ends with **Stop & submit** or a 30-second cutoff. Cancel before submission to discard a recording. The first recording requires microphone permission.
+Open [Giles on this computer](http://127.0.0.1:8787). In Demo Workspace, click **Talk to Giles** and pick a fictional contact. Each turn starts with **Start talking** and ends with **Stop & submit** or a 30-second cutoff. Cancel before submission to discard a recording. The first recording requires microphone permission.
 
 1. Say “Brief me on Elena.” Then try “What should I say?” for an opener.
 2. Say “Remember that I promised a proposal Friday.” Check the contact and edit the transcript before saving. Discard it if the contact is wrong.
@@ -41,17 +45,17 @@ Voice uses ElevenLabs Scribe v3 for submitted recordings and Flash v2.5 for spok
 
 Responses use guided English commands and sample contacts, not an open-ended chat model. Use the contact picker for names the app may mishear. Work-only mode blocks personal briefings and notes. The app does not store recordings on disk. Resetting the demo clears local notes but cannot recall data already sent to ElevenLabs.
 
-### Ask Alistair · optional OpenAI conversation
+### Ask Giles · optional OpenAI conversation
 
 Keep your existing ElevenLabs key. Add `OPENAI_API_KEY` to your private `.env` if you have API access and restart with `npm start`. Keep keys off GitHub. Guided voice and the address book also work without OpenAI.
 
-1. Open **Talk to Alistair → Ask Alistair · OpenAI**. Use fictional data. Discretion hides this feature.
+1. Open **Talk to Giles → Ask Giles · OpenAI**. Use fictional data. Discretion hides this feature.
 2. Review the text under **Share with OpenAI**. My Workspace starts with no data shared. Choose a single saved contact or a list of open commitments. The list contains names, promises and dates, ordered by due date and limited to 4,800 characters. Check the displayed count. The demo uses sample records.
 3. Choose **Ask**, **Brief** or **Rehearse**. Try “Who should I follow up with first and why?” or “Play a CFO evaluating my pitch. Ask one hard question at a time.”
-4. Type or dictate. Review the transcription before pressing **Ask Alistair**, or enable **Voice turns** to submit dictated questions and play answers automatically. ElevenLabs receives your submitted recordings and text played aloud. Voice turns switch off when you change context.
+4. Type or dictate. Review the transcription before pressing **Ask Giles**, or enable **Voice turns** to submit dictated questions and play answers automatically. ElevenLabs receives your submitted recordings and text played aloud. Voice turns switch off when you change context.
 5. OpenAI receives the question, selected context, local date, mode, tone and up to three previous exchanges. The Responses API uses `store: false`. The app keeps chat in the dialog only. Changing shared text or closing the dialog clears chat. Closing cannot recall submitted requests. Responses are suggestions and may be wrong. The model cannot contact people, change the database, schedule reminders or look up live events.
 
-**Estimated spending controls.** Set `ALISTAIR_DAILY_USD=0.25` in `.env` to use the default daily allowance, or change it and restart. Zero blocks OpenAI calls. Extraction and conversation share a local SQLite ledger. It tracks tokens and reservations by UTC day without prompts or answers. Requests reserve an estimate based on payload bytes plus overhead and the output limit. Failed requests with uncertain billing keep their reservation for the day. Counts use [GPT-4.1 mini standard rates](https://developers.openai.com/api/docs/models/gpt-4.1-mini) of $0.40 per million input tokens and $1.60 per million output tokens, ignoring cache discounts. This local estimate excludes ElevenLabs and other applications. Check your provider dashboard for actual charges.
+**Estimated spending controls.** Set `GILES_DAILY_USD=0.25` in `.env` to use the default daily allowance, or change it and restart. Zero blocks OpenAI calls. Extraction and conversation share a local SQLite ledger. It tracks tokens and reservations by UTC day without prompts or answers. Requests reserve an estimate based on payload bytes plus overhead and the output limit. Failed requests with uncertain billing keep their reservation for the day. Counts use [GPT-4.1 mini standard rates](https://developers.openai.com/api/docs/models/gpt-4.1-mini) of $0.40 per million input tokens and $1.60 per million output tokens, ignoring cache discounts. This local estimate excludes ElevenLabs and other applications. Check your provider dashboard for actual charges.
 
 ### My contacts · persistent memory
 
@@ -89,15 +93,15 @@ Run `npm test` for scenario checks and SDK requests against a local mock. Tests 
 
 Test whether people keep more promises and spend less time preparing. Before using real data, add encrypted storage, authentication, retention controls and a review of provider data handling.
 
-## Alistair and the daily briefing
+## Giles and the daily briefing
 
 - **Demo Workspace** starts with eight fictional profiles. Click a status filter again to clear it. Approving a draft does not send it or fulfill either of the two sample commitments.
 - **My Workspace** lists only your approved SQLite contacts. Filter by due reminder or open commitment. Open My contacts for the directory, reminders, activity and completion controls. Refresh after a date change.
 - **Hear my greeting** uses the local time and current counts. The demo defaults to Tracy. Set a separate greeting name per workspace in the footer. Workspace choice, greeting names and discretion persist in this browser. No autoplay on startup.
-- **Talk to Alistair** supports “Alistair, Jordan Bell, quickly” in the demo. In My Workspace, say “Brief me on Sam” with a unique saved first name, or dictate details to start a new contact. Review everything before saving.
+- **Talk to Giles** supports “Giles, Jordan Bell, quickly” in the demo. In My Workspace, say “Brief me on Sam” with a unique saved first name, or dictate details to start a new contact. Review everything before saving.
 - **Elevator Mode** previews a brief with 15, 30 or 60 second targets. Actual speech duration varies. Play sends the preview to ElevenLabs. Waveform animation indicates activity and respects reduced motion.
 - **Discretion** hides personal context and drafts in the briefing and restricts audio. Names and counts can remain visible. This is a presentation option, not an access control. A deliberate review of a demo note can still create a new saved contact after approval.
 
 ### Existing installations
 
-Keep your current checkout, private `.env`, and `~/.rapport/contacts.sqlite` in place. Alistair continues to use your existing contacts, browser preferences and cost ledger. The older `RAPPORT_DAILY_USD` setting still works. If both names are set, `ALISTAIR_DAILY_USD` takes precedence.
+Keep your current checkout, private `.env`, and `~/.rapport/contacts.sqlite` in place. Giles continues to use your existing contacts, browser preferences and cost ledger. The daily limit reads `GILES_DAILY_USD` first, followed by the older `ALISTAIR_DAILY_USD` and `RAPPORT_DAILY_USD` settings. No configuration change is required.
