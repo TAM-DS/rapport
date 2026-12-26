@@ -84,5 +84,5 @@ export function makeServer(client,store,sendAI=fetch) {
 }
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
   if(!process.env.ELEVENLABS_API_KEY)throw Error('Missing ELEVENLABS_API_KEY in .env')
-  makeServer(new ElevenLabsClient(),localStore()).listen(8787,'127.0.0.1',()=>console.log('Rapport → http://127.0.0.1:8787'))
+  makeServer(new ElevenLabsClient(),localStore()).listen(8787,'127.0.0.1',()=>console.log('Alistair → http://127.0.0.1:8787'))
 }
