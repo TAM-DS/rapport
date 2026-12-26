@@ -6,7 +6,7 @@ function shorten(text,seconds){
 }
 function welcome(now,name,attention,tasks,football=false){
   const time=now.getHours()<12?'morning':now.getHours()<18?'afternoon':'evening'
-  return 'Good '+time+(name?', '+name:'')+". I’m Alistair. "+
+  return 'Good '+time+(name?', '+name:'')+". I’m Giles. "+
     (attention?attention+(attention===1?' relationship needs':' relationships need')+' your attention. ':'You’re all caught up. ')+
     (tasks?tasks+(tasks===1?' outstanding commitment. ':' outstanding commitments. '):'No outstanding commitments. ')+
     (football?'And one football-related condolence. ':'')+'Shall we begin?'
@@ -198,7 +198,7 @@ function startWorkspace(){
     else render()
   }
   $('setName').onclick=()=>{
-    const name=prompt('How should Alistair address you? This name stays in this browser and is included in audio requests. Leave blank to omit.',preference.get(mine?'personalName':'name')??(mine?'':'Tracy'))
+    const name=prompt('How should Giles address you? This name stays in this browser and is included in audio requests. Leave blank to omit.',preference.get(mine?'personalName':'name')??(mine?'':'Tracy'))
     if(name!==null)preference.set(mine?'personalName':'name',name.trim().slice(0,40))
   }
   $('quick').onclose=()=>{
