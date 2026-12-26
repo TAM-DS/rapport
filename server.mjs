@@ -1,3 +1,4 @@
+import {converse} from './brain.mjs'
 import {localStore,extract} from './memory.mjs'
 import {createServer} from 'node:http'
 import {readFile} from 'node:fs/promises'
@@ -5,9 +6,9 @@ import {pathToFileURL} from 'node:url'
 import {ElevenLabsClient} from '@elevenlabs/elevenlabs-js'
 
 const assets = new Map([['/', 'index.html'], ['/index.html','index.html'],
-  ['/app.js','app.js'], ['/voice.js','voice.js'], ['/book.js','book.js'], ['/workspace.js','workspace.js']])
+  ['/app.js','app.js'], ['/voice.js','voice.js'], ['/book.js','book.js'], ['/workspace.js','workspace.js'], ['/conversation.js','conversation.js']])
 
-export function makeServer(client,store) {
+export function makeServer(client,store,sendAI=fetch) {
   let calls = []
   return createServer(async (req,res)=>{
     const host = '127.0.0.1:' + req.socket.localPort
@@ -31,17 +32,20 @@ export function makeServer(client,store) {
         const chunks=[]
         for await(const chunk of req){
           length+=chunk.length
-          if(length>16384)return send(413)
+          if(length>65536)return send(413)
           chunks.push(chunk)
         }
         let input
         try{input=JSON.parse(Buffer.concat(chunks).toString())}catch{return send(400)}
         try{
-          if(input.action==='extract'){
+          if(input.action==='usage')return send(200,JSON.stringify({...store.ledger.usage(),enabled:Boolean(process.env.OPENAI_API_KEY)}),'application/json')
+          if(input.action==='extract'||input.action==='ask'){
             calls=calls.filter(t=>Date.now()-t<60000)
             if(calls.length>=20)return send(429,'Please wait a minute.')
             calls.push(Date.now())
-            return send(200,JSON.stringify(await extract(input,process.env.OPENAI_API_KEY)),'application/json')
+            const operation=input.action==='ask'?converse:extract
+            const result=await operation(input,process.env.OPENAI_API_KEY,store.ledger.metered(sendAI))
+            return send(200,JSON.stringify(result),'application/json')
           }
           return send(200,JSON.stringify(store.run(input)),'application/json')
         }catch(e){return send(e.publicStatus||500,e.publicStatus?e.message:'Could not finish. Check your input and try again.')}
