@@ -6,9 +6,12 @@ function answer(text, selected) {
   if(matches.length>1)return {i:selected,reply:'Please ask about one person at a time.'}
   const i=matches[0]??selected
   const [name,org,,,event,action,context]=people[i]
-  const off=state[i]?.privateOff
+  const off=quiet||state[i]?.privateOff
   const saved=notes.get(i)||[]
-  const input=text.replace(/^(?:hey[, ]+)?rapport[, ]+/i,'').trim()
+  const input=text.replace(/^(?:hey[, ]+)?(?:rapport|alistair)[, ]+/i,'').trim()
+  if(typeof demoBrief==='function'&&/\b(elevator|quickly|hallway|executive)\b/i.test(input)){
+    return {i,reply:demoBrief(i,/executive/i.test(input)?60:/hallway/i.test(input)?30:15)}
+  }
   const note=input.match(/^(?:please )?(?:remember(?! me\b)|(?:add |take |make |save )?(?:a )?note|remind me)(?: that)?[,: ]+(.+)/i)
   const ask=/^(?:what|when|who|how|why|tell|read|give|can|could|brief|prepare|summarize|help|any|and|draft|suggest|play|repeat)\b/i.test(input)
   if(!input || /^\[.*\]$/.test(input))return {i,reply:'I missed that. Please try again.'}
@@ -27,10 +30,20 @@ function setupVoice(){
   const dialog=$('voice'),who=$('who'),mic=$('mic'),player=$('player')
   let ticket=0, recorder, timer, request, audioURL
   const current=()=>Number(who.value)
-  const status=s=>$('voiceState').textContent=s
-  people.forEach(([name],i)=>who.add(new Option(name,i)))
+  function phase(value){
+    for(const key of ['voiceWave','barWave']){
+      if(value)$(key).dataset.phase=value
+      else delete $(key).dataset.phase
+    }
+  }
+  player.onplaying=()=>phase('speaking')
+  player.onpause=player.onended=()=>phase()
+  const status=s=>{
+    $('voiceState').textContent=s
+    phase(s.startsWith('Listening')?'listening':/Transcribing|Preparing/.test(s)?'thinking':null)
+  }
   function memory(){
-    const hidden=state[current()]?.privateOff
+    const hidden=globalThis.inPersonal?.()||quiet||state[current()]?.privateOff
     const lines=notes.get(current())||[]
     $('memory').textContent=hidden?'Work-only mode':lines.join(' · ')||'No saved notes.'
     $('forget').disabled=hidden||!lines.length
@@ -64,11 +77,17 @@ function setupVoice(){
   globalThis.clearVoice=()=>{notes.clear();resetTurn()}
   let capture,spoken
   globalThis.openVoice=(receive=null,brief=null)=>{
+    const personal=globalThis.inPersonal?.()
+    $('who').replaceChildren()
+    if(!personal)people.forEach(([name],i)=>who.add(new Option(name,i)))
     capture=receive
     spoken=brief
     for(const key of ['aboutWho','examples','sessionNotes','readBrief'])$(key).hidden=!!(capture||spoken)
+    $('sessionNotes').hidden=!!(capture||spoken||quiet)
+    $('examples').textContent=personal?'':'Try “Alistair, Jordan Bell, quickly”, “What should I say?” or “Remember that I promised a proposal Friday.”'
+    $('voiceHelp').textContent=spoken?'':personal&&capture?'Say “Brief me on” and a saved first name, or dictate new details for review.':''
     mic.hidden=!!spoken
-    $('voiceTitle').textContent=capture?'Dictate details':spoken?'Your briefing':'Talk to Rapport'
+    $('voiceTitle').textContent=capture?(personal?'Talk to Alistair':'Dictate details'):spoken?'Your briefing':'Talk to Alistair'
     who.value=String(id)
     resetTurn()
     dialog.showModal()
@@ -172,7 +191,13 @@ function setupVoice(){
   $('forget').onclick=()=>{notes.delete(current());resetTurn();status('Notes cleared.')}
   $('discard').onclick=$('cancelTurn').onclick=who.onchange=resetTurn
   $('closeVoice').onclick=()=>dialog.close()
-  dialog.onclose=resetTurn
+  dialog.onclose=()=>{
+    resetTurn()
+    $('who').replaceChildren()
+    $('memory').textContent=''
+    $('examples').textContent=''
+    spoken=capture=null
+  }
   window.addEventListener('pagehide',resetTurn)
 }
 if(typeof window!=='undefined')setupVoice()
