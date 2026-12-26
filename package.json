@@ -1,0 +1,14 @@
+{
+  "dependencies": {
+    "@elevenlabs/elevenlabs-js": "2.86.0"
+  },
+  "name": "rapport",
+  "scripts": {
+    "start": "node --env-file=.env server.mjs",
+    "test": "node rapport.test.cjs && node --test voice.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "private": true
+}
