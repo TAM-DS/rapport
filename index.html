@@ -35,6 +35,28 @@ article,.person{background:white;box-shadow:0 4px 0 #24246a08}
 summary{color:#3030a2}.wide p{font-size:18px}.wide button{margin-bottom:10px}h3{margin-top:16px}textarea{font:16px/1.5 Arial;background:#fafaff}
 @media(max-width:1100px){.bloom{font-size:185px;right:-50px}.banner{padding-right:138px}}
 @media(max-width:800px){.grid{grid-template-columns:1fr}.banner{padding:20px}.grid article{grid-row:1}.grid:has(#search) article{grid-row:auto}.bloom{display:none}header small{display:none}.banner p{line-height:1.7}.person em{max-width:80px}#detail{scroll-margin:10px}nav button{font-size:13px;padding:8px}header{justify-content:center}.wide h1{letter-spacing:-1px}}
-.jump{display:none} @media(max-width:800px){.jump{display:block;margin-bottom:12px}.grid:has(#search) .jump{display:none}}</style>
+.jump{display:none} @media(max-width:800px){.jump{display:block;margin-bottom:12px}.grid:has(#search) .jump{display:none}}
+dialog{background:#fffaf0;color:#172053;border:0;border-radius:24px;width:min(94vw,550px);padding:25px;max-height:90dvh}
+dialog::backdrop{background:#171e6799}
+#talk,#mic{background:#2426a8;color:white;padding:13px 19px;border:none}
+#mic.recording{background:#a72917}
+#reply{background:#c8f7df;border-radius:14px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+#voice audio{width:100%}#voice textarea{min-height:75px}#voice p{margin:12px 0}
+#voice button{margin:4px 0}
+#voice select{max-width:100%}
+#heard,#memory{overflow-wrap:anywhere}
+</style>
 <header><strong><i>∞</i> Rapport</strong><nav id="nav"></nav><small>Interactive demo</small></header><main><div id="app"></div><footer class=row><small>Fictional examples · Template drafts · No messages sent · Refresh clears changes</small><button onclick="resetDemo()">Reset demo</button></footer></main>
-<script src="app.js"></script></html>
+<dialog id="voice" aria-labelledby="voiceTitle">
+<div class=row><h2 id=voiceTitle>Talk to Rapport</h2><button id=closeVoice>Close</button></div>
+<p><b>2027 is all about voice. Prompting is so 2026.</b></p>
+<label>About <select id=who></select></label>
+<p>Try “Brief me on Elena”, “What should I say?” or “Remember that I promised a proposal Friday.”</p>
+<small>Use fictional details. Recording stops after 30 seconds. ElevenLabs receives submitted audio and spoken reply text. Voice uses API credits.</small>
+<div class=actions><button id=mic>● Start talking</button><button id=readBrief>Hear briefing</button><button hidden id=cancelTurn>Cancel</button></div>
+<div role=status id=voiceState></div><p id=heard></p>
+<div id=reply hidden></div><audio id=player controls hidden></audio>
+<div hidden id=review><label>Review note for <b id=target></b><textarea id=note maxlength=450></textarea></label>
+<button class=primary id=saveNote>Save for this session</button> <button id=discard>Discard</button></div>
+<details><summary>Session notes</summary><div id=memory></div><button id=forget>Clear these notes</button></details>
+</dialog><script src="app.js"></script><script src="voice.js"></script></html>

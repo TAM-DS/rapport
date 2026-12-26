@@ -12,7 +12,7 @@ const people=[
 ['Jordan Bell','Managing partner','Quick tip','Gift search','The blue scarf Jordan mentioned is back in stock.','Pass along the tip without buying anything.','Jordan asked for a heads-up if you spotted the scarf his wife liked. The downtown store listed it this morning.','Conversation with Jordan · Sample store listing','The downtown Nordstrom listed the scarf you mentioned this morning. You may want to call first.','Jordan, I spotted that blue scarf you were looking for at Nordstrom downtown. Hope it’s still there!','Scarf alert! Downtown Nordstrom just listed the blue one. Fingers crossed!']]
 let view=0,id=0,state={},log=[],query=''
 const tabs=['Briefing','People','Activity','Why Rapport']
-function resetDemo(){state={};log=[];id=view=0;query='';render()}
+function resetDemo(){globalThis.clearVoice?.();state={};log=[];id=view=0;query='';render()}
 function go(n){view=n;query='';render()}
 function rec(){return state[id]??={tone:id===1?2:1,status:'',draft:null,privateOff:false}}
 function record(action){log.unshift([people[id][0],action,new Date().toLocaleTimeString()])}
@@ -45,7 +45,7 @@ $('app').innerHTML=`<section class="intro wide"><div class=label>Why Rapport</di
 </article></section>`;return}
 if(view===2){$('app').innerHTML='<section class="intro wide"><div class=label>Session history</div><h1>Activity</h1><article>'+(log.map(([n,a,t])=>'<p><small>'+t+'</small> · <b>'+n+'</b><br>'+a+'</p>').join('<hr>')||'No actions yet. Review a draft or check a gift to start.')+'</article></section>';return}
 let p=people[id],r=rec(),off=r.privateOff,approved=r.status==='Approved'
-$('app').innerHTML=`<section class="intro banner"><span aria-hidden="true" class="bloom">✳</span><div class=label>Your Monday briefing</div><h1>${view?'Your people':'Remember what matters.'}</h1><div class="subtitle">A detail they shared. A promise you made. A reason to reconnect.</div><p>${people.filter((_,i)=>!state[i]?.status).length} awaiting review &nbsp; · &nbsp; ${people.filter((_,i)=>state[i]?.status==='Tomorrow').length} set aside for tomorrow &nbsp; · &nbsp; ${people.filter((_,i)=>state[i]?.status==='Approved').length} approved</p></section>
+$('app').innerHTML=`<section class="intro banner"><span aria-hidden="true" class="bloom">✳</span><div class=label>2027 is all about voice. Prompting is so 2026.</div><h1>${view?'Your people':'Remember what matters.'}</h1><div class="subtitle">Your next opportunity might be a 30-second conversation. <b>Be ready for it.</b></div><button id=talk style="margin-top:14px" onclick="openVoice()">Talk to Rapport →</button><p>${people.filter((_,i)=>!state[i]?.status).length} awaiting review &nbsp; · &nbsp; ${people.filter((_,i)=>state[i]?.status==='Tomorrow').length} set aside for tomorrow &nbsp; · &nbsp; ${people.filter((_,i)=>state[i]?.status==='Approved').length} approved</p></section>
 <div class=grid><section><h3 id=contacts>People to remember</h3>${view?'<input id=search aria-label="Search contacts" placeholder="Search name or company">':''}<div id=list></div></section>
 <article id=detail><a class=jump href=#contacts>Choose a person ↓</a><div class=label>${p[1]} · 60-second brief</div><h2>${p[0]}</h2>
 <div class=hero><div class=label>${off?'Work check-in':id===1?'🏈 Cowboys Mode':id===0?'By the coffee machine':p[2]}</div><b>${off?'Personal context is off.':p[4]}</b><p>${off?'Use a business-only check-in.':''+(id===1?'Suggested action: ':'')+p[5]}${!off&&id===1?'<br>Recurrence: Annually.':''}</p></div>
