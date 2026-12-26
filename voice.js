@@ -8,7 +8,7 @@ function answer(text, selected) {
   const [name,org,,,event,action,context]=people[i]
   const off=quiet||state[i]?.privateOff
   const saved=notes.get(i)||[]
-  const input=text.replace(/^(?:hey[, ]+)?(?:rapport|alistair)[, ]+/i,'').trim()
+  const input=text.replace(/^(?:hey[, ]+)?(?:giles|rapport|alistair)[, ]+/i,'').trim()
   if(typeof demoBrief==='function'&&/\b(elevator|quickly|hallway|executive)\b/i.test(input)){
     return {i,reply:demoBrief(i,/executive/i.test(input)?60:/hallway/i.test(input)?30:15)}
   }
@@ -85,10 +85,10 @@ function setupVoice(){
     spoken=brief
     for(const key of ['aboutWho','examples','sessionNotes','readBrief'])$(key).hidden=!!(capture||spoken)
     $('sessionNotes').hidden=!!(capture||spoken||quiet)
-    $('examples').textContent=personal?'':'Try “Alistair, Jordan Bell, quickly”, “What should I say?” or “Remember that I promised a proposal Friday.”'
+    $('examples').textContent=personal?'':'Try “Giles, Jordan Bell, quickly”, “What should I say?” or “Remember that I promised a proposal Friday.”'
     $('voiceHelp').textContent=receive&&receive!==personalRequest?'Dictate a short message.':spoken?'':personal&&capture?'Say “Brief me on” and a saved first name, or dictate new details for review.':''
     mic.hidden=!!spoken
-    $('voiceTitle').textContent=capture?(personal?'Talk to Alistair':'Dictate details'):spoken?'Your briefing':'Talk to Alistair'
+    $('voiceTitle').textContent=capture?(personal?'Talk to Giles':'Dictate details'):spoken?'Your briefing':'Talk to Giles'
     who.value=String(id)
     resetTurn()
     dialog.showModal()
@@ -99,7 +99,7 @@ function setupVoice(){
     request=new AbortController()
     const res=await fetch('/voice/'+route,{method:'POST',body,signal:request.signal,
       headers:{'Content-Type':type,'X-Rapport':'voice'}})
-    if(!res.ok)throw Error(res.status===502||res.status===429?await res.text():'Check the Alistair server and recording format.')
+    if(!res.ok)throw Error(res.status===502||res.status===429?await res.text():'Check the Giles server and recording format.')
     return res
   }
   async function processTurn(token,blob){
