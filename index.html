@@ -45,18 +45,57 @@ dialog::backdrop{background:#171e6799}
 #voice button{margin:4px 0}
 #voice select{max-width:100%}
 #heard,#memory{overflow-wrap:anywhere}
+
+#book{width:min(96vw,750px);overflow-wrap:anywhere}
+#book label{display:block;font-size:14px;font-weight:bold;margin-top:9px}
+#book input:not([type=checkbox]){margin:4px 0;width:100%}
+#book input[type=checkbox]{width:auto;margin:5px}
+#book .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#book .pair>*{min-width:0}
+.entry{background:white;border:1px solid #d7d7e7;padding:12px;border-radius:12px;margin:7px 0}
+#book h3{margin-bottom:4px}
+#bookStatus{color:#8c2618;font-weight:bold}
+#book small{display:block}
+#book [hidden], #voice [hidden]{display:none!important}
+#bookOpen{background:#2426a8;color:white}
+@media(max-width:600px){#book .pair{display:block}#book{padding:15px}}
 </style>
-<header><strong><i>∞</i> Rapport</strong><nav id="nav"></nav><small>Interactive demo</small></header><main><div id="app"></div><footer class=row><small>Fictional examples · Template drafts · No messages sent · Refresh clears changes</small><button onclick="resetDemo()">Reset demo</button></footer></main>
+<header><strong><i>∞</i> Rapport</strong><nav id="nav"></nav><button class=primary id=bookOpen>My contacts</button></header><main><div id="app"></div><footer class=row><small>Fictional examples · Template drafts · No messages sent · Demo resets on refresh · My contacts stays saved</small><button onclick="resetDemo()">Reset demo</button></footer></main>
+<dialog id=book aria-labelledby=bookTitle>
+<div class=row><h2 id=bookTitle>My contacts</h2><button id=bookClose>Close</button></div>
+<small>Saved locally on this computer. Refreshing or resetting the demo keeps your contacts.</small>
+<div id=bookStatus role=status></div>
+<section id=directory>
+<div class=row><h3>Reminders</h3><button class=primary id=addPerson>+ New contact</button></div>
+<div id=alerts></div><h3>Address book</h3><input id=findPerson placeholder="Search name or role" aria-label="Search saved contacts"><div id=rows></div>
+<details><summary>Activity · last 50 changes</summary><div id=historyList></div></details>
+</section>
+<form hidden id=personForm autocomplete=off>
+<h3 id=formTitle>New contact</h3>
+<div class=entry>
+<button type=button id=dictate>● Dictate details</button>
+<small>Audio goes to ElevenLabs. Include only details you have permission to share.</small>
+<label>Transcript or typed notes<textarea id=raw maxlength=2000 placeholder="I met Sam Lee at Atlas. I promised a proposal by Friday."></textarea></label>
+<button type=button id=parse>Suggest fields with OpenAI</button> <button type=button id=append>Append to notes</button>
+<small id=aiHint></small></div>
+<div class=pair><label>Name<input id=personName maxlength=100 required></label><label>Role and company<input id=personRole maxlength=120></label></div>
+<label>What should I remember?<textarea id=personNotes maxlength=1200></textarea></label>
+<label>Next commitment<input id=personPromise maxlength=240></label>
+<div class=pair><label>Follow-up date<input id=personDue type=date></label><label>Birthday (MM-DD)<input id=personBirthday maxlength=5 placeholder="06-23"></label></div>
+<label><input id=consent type=checkbox required> I reviewed these details and have permission to store them.</label>
+<small>The transcript is discarded. Only the fields below it are saved.</small>
+<button class=primary id=savePerson>Approve &amp; save</button> <button type=button id=cancelPerson>Discard</button> <button type=button id=deletePerson>Delete contact</button>
+</form></dialog>
 <dialog id="voice" aria-labelledby="voiceTitle">
 <div class=row><h2 id=voiceTitle>Talk to Rapport</h2><button id=closeVoice>Close</button></div>
 <p><b>2027 is all about voice. Prompting is so 2026.</b></p>
-<label>About <select id=who></select></label>
-<p>Try “Brief me on Elena”, “What should I say?” or “Remember that I promised a proposal Friday.”</p>
+<label id=aboutWho>About <select id=who></select></label>
+<p id=examples>Try “Brief me on Elena”, “What should I say?” or “Remember that I promised a proposal Friday.”</p>
 <small>Use fictional details. Recording stops after 30 seconds. ElevenLabs receives submitted audio and spoken reply text. Voice uses API credits.</small>
 <div class=actions><button id=mic>● Start talking</button><button id=readBrief>Hear briefing</button><button hidden id=cancelTurn>Cancel</button></div>
 <div role=status id=voiceState></div><p id=heard></p>
 <div id=reply hidden></div><audio id=player controls hidden></audio>
 <div hidden id=review><label>Review note for <b id=target></b><textarea id=note maxlength=450></textarea></label>
-<button class=primary id=saveNote>Save for this session</button> <button id=discard>Discard</button></div>
-<details><summary>Session notes</summary><div id=memory></div><button id=forget>Clear these notes</button></details>
-</dialog><script src="app.js"></script><script src="voice.js"></script></html>
+<button class=primary id=saveNote>Save for this session</button> <button id=keepNote>Review for My contacts</button> <button id=discard>Discard</button></div>
+<details id=sessionNotes><summary>Session notes</summary><div id=memory></div><button id=forget>Clear these notes</button></details>
+</dialog><script src="app.js"></script><script src="voice.js"></script><script src="book.js"></script></html>
