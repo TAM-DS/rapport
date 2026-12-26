@@ -5,7 +5,7 @@
   "name": "rapport",
   "scripts": {
     "start": "node --env-file=.env server.mjs",
-    "test": "node rapport.test.cjs && node --test voice.test.mjs memory.test.mjs"
+    "test": "node rapport.test.cjs && node --test voice.test.mjs memory.test.mjs brain.test.mjs"
   },
   "engines": {
     "node": ">=22.12.0"
