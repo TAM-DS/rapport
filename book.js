@@ -76,7 +76,7 @@
       const data=await call('list')
       if(version!==current)return
       snapshot=data
-      $('bookOpen').textContent='My contacts'+(data.alerts.filter(a=>a.day&&a.day<=day()).length?' • Due':'')
+
       if(seed)editPerson(seed)
       else showList()
     }catch{message('Could not load contacts. Run npm start and open http://127.0.0.1:8787.')}
@@ -86,6 +86,7 @@
     editing=row
     message('')
     form.reset()
+    if(row.transcript)$('raw').value=row.transcript
     $('parse').disabled=!snapshot.ai
     $('aiHint').textContent=snapshot.ai?'Optional. Only the transcript goes to OpenAI when you click Suggest.':'Optional AI extraction needs OPENAI_API_KEY in .env. You can fill the fields manually.'
     for(const [key,el] of Object.entries(fields))$(el).value=row[key]||''
@@ -148,6 +149,7 @@
     version++
     form.reset()
     editing=snapshot=null
+    $('findPerson').value=''
     for(const id of ['rows','alerts','historyList'])$(id).replaceChildren()
   }
   globalThis.openBook=seed=>{
@@ -157,7 +159,6 @@
     load(seed)
   }
   $('bookOpen').onclick=()=>openBook()
-  if(location.protocol==='http:')call('list').then(data=>{
-    if(data.alerts.some(a=>a.day&&a.day<=day()))$('bookOpen').textContent='My contacts • Due'
-  }).catch(()=>{})
+  globalThis.addressBook={call,day}
+  book.addEventListener('close',()=>globalThis.reloadPersonal?.())
 })()

@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url'
 import {ElevenLabsClient} from '@elevenlabs/elevenlabs-js'
 
 const assets = new Map([['/', 'index.html'], ['/index.html','index.html'],
-  ['/app.js','app.js'], ['/voice.js','voice.js'], ['/book.js','book.js']])
+  ['/app.js','app.js'], ['/voice.js','voice.js'], ['/book.js','book.js'], ['/workspace.js','workspace.js']])
 
 export function makeServer(client,store) {
   let calls = []
