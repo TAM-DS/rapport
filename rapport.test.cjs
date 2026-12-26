@@ -44,3 +44,29 @@ resetDemo();
 assert.equal(log.length,0);
 `, context);
 console.log('Rapport scenario tests passed');
+
+for (const file of ['voice.js','workspace.js']) {
+  vm.runInContext(fs.readFileSync(file,'utf8'),context)
+}
+vm.runInContext(`
+assert.match(greeting(),/8 relationships need your attention. 2 outstanding commitments/)
+assert.match(welcome(new Date(2027,0,4,9),'Tracy',8,2,true),/Good morning, Tracy/)
+assert.match(answer('Alistair, Jordan Bell, quickly',0).reply,/scarf/)
+for(const seconds of [15,30,60]){
+  for(let i=0;i<people.length;i++)assert.ok(demoBrief(i,seconds).split(/\\s+/).length<=2*seconds)
+}
+state[0].status='Approved'
+assert.match(greeting(),/7 relationships/)
+demoFilter='Approved'
+assert.ok(visibleDemo(0))
+assert.ok(!visibleDemo(1))
+mine=true
+snapshot4={rows:[{id:'a',name:'Sam',promise:'Call later'}],alerts:[{id:'a',day:'2026-12-01'},{id:'a',day:'2026-12-01'}]}
+globalThis.addressBook={day:()=>'2026-12-26'}
+assert.match(greeting(),/1 relationship needs your attention. 1 outstanding commitment/)
+assert.doesNotMatch(greeting(),/Tracy|football/)
+quiet=true
+assert.doesNotMatch(demoBrief(7,60),/scarf/)
+assert.doesNotMatch(personalBrief(snapshot4.rows[0],60),/Sam|Call/)
+`,context)
+console.log('Workspace checks passed')
