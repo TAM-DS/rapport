@@ -1,0 +1,160 @@
+// Voice turns are grounded in the selected demo profile. No transcript is executable.
+const notes = new Map()
+function answer(text, selected) {
+  const matches = people.flatMap(([name], i) =>
+    new RegExp('\\b'+name.split(' ')[0]+'\\b','i').test(text) ? [i] : [])
+  if(matches.length>1)return {i:selected,reply:'Please ask about one person at a time.'}
+  const i=matches[0]??selected
+  const [name,org,,,event,action,context]=people[i]
+  const off=state[i]?.privateOff
+  const saved=notes.get(i)||[]
+  const input=text.replace(/^(?:hey[, ]+)?rapport[, ]+/i,'').trim()
+  const note=input.match(/^(?:please )?(?:remember(?! me\b)|(?:add |take |make |save )?(?:a )?note|remind me)(?: that)?[,: ]+(.+)/i)
+  const ask=/^(?:what|when|who|how|why|tell|read|give|can|could|brief|prepare|summarize|help|any|and|draft|suggest|play|repeat)\b/i.test(input)
+  if(!input || /^\[.*\]$/.test(input))return {i,reply:'I missed that. Please try again.'}
+  if(off)return {i,reply:name+', '+org+'. Work-only mode is on. Personal notes and drafts are hidden.'}
+  if(note||!ask){
+    const draft=note?.[1]||input
+    return {i,draft,reply:'I heard a note for '+name+'. Review it before saving.'}
+  }
+  if(/\b(notes?|promis\w*|commitments?|follow.up|owe)\b/i.test(input))
+    return {i,reply:name+'. '+(saved.length?saved.slice(-2).join('. '):'No session notes yet. '+context)}
+  if(/\b(say|opener|draft|message|start|introduce|greet)\b/i.test(input))
+    return {i,reply:'You could say, '+people[i][8+(state[i]?.tone??(i===1?2:1))]}
+  return {i,reply:name+', '+org+'. '+context+' '+action+(saved.length?' Latest note: '+saved.at(-1):'')}
+}
+function setupVoice(){
+  const dialog=$('voice'),who=$('who'),mic=$('mic'),player=$('player')
+  let ticket=0, recorder, timer, request, audioURL
+  const current=()=>Number(who.value)
+  const status=s=>$('voiceState').textContent=s
+  people.forEach(([name],i)=>who.add(new Option(name,i)))
+  function memory(){
+    const hidden=state[current()]?.privateOff
+    const lines=notes.get(current())||[]
+    $('memory').textContent=hidden?'Work-only mode':lines.join(' · ')||'No saved notes.'
+    $('forget').disabled=hidden||!lines.length
+  }
+  function controls(busy){
+    who.disabled=busy||!$('review').hidden
+    mic.disabled=who.disabled
+    $('readBrief').disabled=who.disabled
+    $('cancelTurn').hidden=!busy
+  }
+  function stopTracks(rec){rec?.stream.getTracks().forEach(t=>t.stop())}
+  function resetTurn(){
+    ticket++
+    clearTimeout(timer)
+    request?.abort()
+    if(recorder?.state==='recording')recorder.stop()
+    stopTracks(recorder)
+    recorder=null
+    player.pause()
+    player.removeAttribute('src')
+    if(audioURL)URL.revokeObjectURL(audioURL)
+    player.hidden=true
+    mic.className=''
+    mic.textContent='● Start talking'
+    $('review').hidden=$('reply').hidden=true
+    $('note').value=$('heard').textContent=$('reply').textContent=''
+    controls(false)
+    status('')
+    memory()
+  }
+  globalThis.clearVoice=()=>{notes.clear();resetTurn()}
+  globalThis.openVoice=()=>{
+    who.value=String(id)
+    resetTurn()
+    dialog.showModal()
+    if(location.protocol==='file:')status('Start the local server with npm start and open http://127.0.0.1:8787.')
+  }
+  async function post(route,body,type){
+    request=new AbortController()
+    const res=await fetch('/voice/'+route,{method:'POST',body,signal:request.signal,
+      headers:{'Content-Type':type,'X-Rapport':'voice'}})
+    if(!res.ok)throw Error(res.status===502||res.status===429?await res.text():'Check the Rapport server and recording format.')
+    return res
+  }
+  async function processTurn(token,blob){
+    controls(true)
+    try{
+      let text='Brief me'
+      if(blob){
+        status('Transcribing…')
+        text=await (await post('hear',blob,blob.type)).text()
+        if(token!==ticket)return
+        $('heard').textContent='You: '+text
+      }
+      const result=answer(text,current())
+      who.value=String(result.i)
+      memory()
+      if(result.draft){
+        $('review').hidden=false
+        $('target').textContent=people[result.i][0]
+        $('note').value=result.draft
+      }
+      const reply=result.reply.slice(0,800)
+      $('reply').textContent=reply
+      $('reply').hidden=false
+      status('Preparing audio…')
+      const sound=await (await post('say',reply,'text/plain')).blob()
+      if(token!==ticket)return
+      player.src=audioURL=URL.createObjectURL(sound)
+      player.hidden=false
+      status('')
+      try{await player.play()}catch{if(token===ticket)status('Press play to hear the reply.')}
+    }catch(err){if(token===ticket)status(err.message)}
+    finally{if(token===ticket)controls(false)}
+  }
+  mic.onclick=async()=>{
+    if(recorder?.state==='recording'){recorder.stop();return}
+    resetTurn()
+    const token=ticket
+    controls(true)
+    status('Requesting microphone…')
+    let stream
+    try{
+      stream=await navigator.mediaDevices.getUserMedia({audio:true})
+      if(token!==ticket){stream.getTracks().forEach(t=>t.stop());return}
+      const mimeType=['audio/webm','audio/mp4','audio/ogg'].find(t=>MediaRecorder.isTypeSupported(t))
+      if(!mimeType)throw Error()
+      const rec=recorder=new MediaRecorder(stream,{mimeType})
+      const chunks=[]
+      rec.ondataavailable=e=>chunks.push(e.data)
+      rec.onerror=()=>{if(token===ticket){resetTurn();status('Recording failed. Try again.')}}
+      rec.onstop=()=>{
+        stopTracks(rec)
+        if(token!==ticket)return
+        clearTimeout(timer)
+        recorder=null
+        mic.textContent='● Start talking'
+        mic.className=''
+        processTurn(token,new Blob(chunks,{type:mimeType}))
+      }
+      rec.start()
+      mic.disabled=false
+      mic.className='recording'
+      mic.textContent='■ Stop & submit'
+      status('Listening · up to 30 seconds')
+      timer=setTimeout(()=>{if(rec.state==='recording')rec.stop()},30000)
+    }catch{
+      stream?.getTracks().forEach(t=>t.stop())
+      if(token===ticket){resetTurn();status('Allow microphone access in a current browser on the local server.')}
+    }
+  }
+  $('readBrief').onclick=()=>{resetTurn();processTurn(ticket)}
+  $('saveNote').onclick=()=>{
+    const note=$('note').value.trim()
+    if(!note||note.length>450)return status('Use 1 to 450 characters.')
+    const i=current()
+    notes.set(i,[...(notes.get(i)||[]),note])
+    resetTurn()
+    status('Saved for '+people[i][0]+' until refresh or reset.')
+  }
+  $('forget').onclick=()=>{notes.delete(current());resetTurn();status('Notes cleared.')}
+  $('discard').onclick=$('cancelTurn').onclick=who.onchange=resetTurn
+  $('closeVoice').onclick=()=>dialog.close()
+  dialog.onclose=resetTurn
+  window.addEventListener('pagehide',resetTurn)
+}
+if(typeof window!=='undefined')setupVoice()
