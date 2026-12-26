@@ -1,12 +1,13 @@
+import {localStore,extract} from './memory.mjs'
 import {createServer} from 'node:http'
 import {readFile} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
 import {ElevenLabsClient} from '@elevenlabs/elevenlabs-js'
 
 const assets = new Map([['/', 'index.html'], ['/index.html','index.html'],
-  ['/app.js','app.js'], ['/voice.js','voice.js']])
+  ['/app.js','app.js'], ['/voice.js','voice.js'], ['/book.js','book.js']])
 
-export function makeServer(client) {
+export function makeServer(client,store) {
   let calls = []
   return createServer(async (req,res)=>{
     const host = '127.0.0.1:' + req.socket.localPort
@@ -22,6 +23,28 @@ export function makeServer(client) {
         const file=assets.get(req.url)
         return send(200, await readFile(new URL(file,import.meta.url)),
           (file.endsWith('.js')?'text/javascript':'text/html')+'; charset=utf-8')
+      }
+      if(req.url==='/memory' && req.method==='POST' && store){
+        if(req.headers.origin!=='http://'+host || req.headers['x-rapport']!=='memory' ||
+          req.headers['content-type']!=='application/json') return send(403)
+        let length=0
+        const chunks=[]
+        for await(const chunk of req){
+          length+=chunk.length
+          if(length>16384)return send(413)
+          chunks.push(chunk)
+        }
+        let input
+        try{input=JSON.parse(Buffer.concat(chunks).toString())}catch{return send(400)}
+        try{
+          if(input.action==='extract'){
+            calls=calls.filter(t=>Date.now()-t<60000)
+            if(calls.length>=20)return send(429,'Please wait a minute.')
+            calls.push(Date.now())
+            return send(200,JSON.stringify(await extract(input,process.env.OPENAI_API_KEY)),'application/json')
+          }
+          return send(200,JSON.stringify(store.run(input)),'application/json')
+        }catch(e){return send(e.publicStatus||500,e.publicStatus?e.message:'Could not finish. Check your input and try again.')}
       }
       if(req.method!=='POST'||!['/voice/hear','/voice/say'].includes(req.url)) return send(404)
       if(req.headers.origin!=='http://'+host || req.headers['x-rapport']!=='voice') return send(403)
@@ -57,5 +80,5 @@ export function makeServer(client) {
 }
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
   if(!process.env.ELEVENLABS_API_KEY)throw Error('Missing ELEVENLABS_API_KEY in .env')
-  makeServer(new ElevenLabsClient()).listen(8787,'127.0.0.1',()=>console.log('Rapport → http://127.0.0.1:8787'))
+  makeServer(new ElevenLabsClient(),localStore()).listen(8787,'127.0.0.1',()=>console.log('Rapport → http://127.0.0.1:8787'))
 }
