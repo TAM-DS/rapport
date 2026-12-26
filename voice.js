@@ -1,6 +1,16 @@
 // Voice turns are grounded in the selected demo profile. No transcript is executable.
 const notes = new Map()
+function stripAssistant(text){
+  const name=assistant.current.name.toLowerCase()
+  const words=text.trim().replace(/^hey[, ]+/i,'')
+  for(const prefix of [name,'reginald','giles','rapport','alistair']){
+    if(words.toLowerCase().startsWith(prefix)&&/^[, :]/.test(words.slice(prefix.length)))
+      return words.slice(prefix.length).replace(/^[, :]+/,'')
+  }
+  return text.trim()
+}
 function answer(text, selected) {
+  text=stripAssistant(text)
   const matches = people.flatMap(([name], i) =>
     new RegExp('\\b'+name.split(' ')[0]+'\\b','i').test(text) ? [i] : [])
   if(matches.length>1)return {i:selected,reply:'Please ask about one person at a time.'}
@@ -8,7 +18,7 @@ function answer(text, selected) {
   const [name,org,,,event,action,context]=people[i]
   const off=quiet||state[i]?.privateOff
   const saved=notes.get(i)||[]
-  const input=text.replace(/^(?:hey[, ]+)?(?:giles|rapport|alistair)[, ]+/i,'').trim()
+  const input=text
   if(typeof demoBrief==='function'&&/\b(elevator|quickly|hallway|executive)\b/i.test(input)){
     return {i,reply:demoBrief(i,/executive/i.test(input)?60:/hallway/i.test(input)?30:15)}
   }
@@ -56,6 +66,7 @@ function setupVoice(){
   }
   function stopTracks(rec){rec?.stream.getTracks().forEach(t=>t.stop())}
   function resetTurn(){
+    assistant.stop()
     ticket++
     clearTimeout(timer)
     request?.abort()
@@ -85,10 +96,10 @@ function setupVoice(){
     spoken=brief
     for(const key of ['aboutWho','examples','sessionNotes','readBrief'])$(key).hidden=!!(capture||spoken)
     $('sessionNotes').hidden=!!(capture||spoken||quiet)
-    $('examples').textContent=personal?'':'Try “Giles, Jordan Bell, quickly”, “What should I say?” or “Remember that I promised a proposal Friday.”'
+    $('examples').textContent=personal?'':'Try “'+assistant.current.name+', Jordan Bell, quickly”, “What should I say?” or “Remember that I promised a proposal Friday.”'
     $('voiceHelp').textContent=receive&&receive!==personalRequest?'Dictate a short message.':spoken?'':personal&&capture?'Say “Brief me on” and a saved first name, or dictate new details for review.':''
     mic.hidden=!!spoken
-    $('voiceTitle').textContent=capture?(personal?'Talk to Giles':'Dictate details'):spoken?'Your briefing':'Talk to Giles'
+    $('voiceTitle').textContent=capture?(personal?'Talk to '+assistant.current.name:'Dictate details'):spoken?'Your briefing':'Talk to '+assistant.current.name
     who.value=String(id)
     resetTurn()
     dialog.showModal()
@@ -98,8 +109,8 @@ function setupVoice(){
   async function post(route,body,type){
     request=new AbortController()
     const res=await fetch('/voice/'+route,{method:'POST',body,signal:request.signal,
-      headers:{'Content-Type':type,'X-Rapport':'voice'}})
-    if(!res.ok)throw Error(res.status===502||res.status===429?await res.text():'Check the Giles server and recording format.')
+      headers:{'Content-Type':type,'X-Rapport':'voice',...(route==='say'?{'X-Zenisen-Voice':assistant.current.voice}:{})}})
+    if(!res.ok)throw Error(res.status===502||res.status===429?await res.text():'Check the Zenisen server and recording format.')
     return res
   }
   async function processTurn(token,blob){
@@ -129,6 +140,10 @@ function setupVoice(){
       const reply=result.reply.slice(0,800)
       $('reply').textContent=reply
       $('reply').hidden=false
+      if(assistant.current.voice.startsWith('local:')){
+        status('')
+        return assistant.speak(reply,assistant.current.voice,status)
+      }
       status('Preparing audio…')
       const sound=await (await post('say',reply,'text/plain')).blob()
       if(token!==ticket)return
