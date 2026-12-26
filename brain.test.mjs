@@ -22,7 +22,7 @@ test('conversation uses only supplied context, no tools or provider storage',asy
     assert.equal(body.tools,undefined)
     assert.equal(body.max_output_tokens,240)
     assert.match(body.instructions,/Role-play/)
-    assert.deepEqual(JSON.parse(body.input),{context:base.context,history,question:base.question})
+    assert.deepEqual(JSON.parse(body.input),{assistantName:'Reginald',context:base.context,history,question:base.question})
     return result()
   })
   assert.match(data.reply,/pricing/)
