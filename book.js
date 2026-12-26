@@ -10,7 +10,7 @@
   async function call(action,data={}){
     const r=await fetch('/memory',{method:'POST',headers:{'Content-Type':'application/json','X-Rapport':'memory'},
       body:JSON.stringify({action,today:day(),...data})})
-    if(!r.ok)throw Error(await r.text()||'Start Giles with npm start.')
+    if(!r.ok)throw Error(await r.text()||'Start Zenisen with npm start.')
     return r.json()
   }
   function message(text){
