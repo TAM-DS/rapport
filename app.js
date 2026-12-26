@@ -14,7 +14,7 @@ const people=[
 const demoPromises=new Set(['Jennifer Park','Jordan Bell'])
 let demoFilter='', quiet=false
 let view=0,id=0,state={},log=[],query=''
-const tabs=['Briefing','People','Activity','Why Alistair']
+const tabs=['Briefing','People','Activity','Why Zenisen']
 function resetDemo(){demoFilter='';globalThis.clearVoice?.();state={};log=[];id=view=0;query='';render()}
 function go(n){demoFilter='';view=n;query='';render()}
 function rec(){return state[id]??={tone:id===1?2:1,status:'',draft:null,privateOff:false}}
@@ -39,18 +39,18 @@ if(globalThis.inPersonal?.())return
 globalThis.refreshBar?.()
 $('nav').innerHTML=tabs.map((t,i)=>'<button class="'+(view===i?'active':'')+'" onclick="go('+i+')">'+t+'</button>').join('')
 if(view===3){
-$('app').innerHTML=`<section class="intro wide"><div class=label>Why Alistair</div>
+$('app').innerHTML=`<section class="intro wide"><div class=label>Why Zenisen</div>
 <h1>We’re all selling something.</h1>
 <article><h2>A product. An idea. A chance to prove yourself.</h2>
 <p>You’ve practiced your pitch. Then you run into the CFO on the way to coffee. You have ten seconds.</p>
 <button onclick="quickBrief()">Elevator Mode · 15s</button><div class=hero><div class=label>Last week</div><b>“My daughter’s team is one win away from first place.”</b><p>This morning, she told the team they won.</p></div>
 <h2>“How did they celebrate?”</h2>
 <p>That’s the whole conversation. Let her tell you about the game. The budget proposal can wait.</p>
-<p>When someone remembers a little thing you told them weeks ago, you know they were listening. That’s why I built Alistair.</p>
+<p>When someone remembers a little thing you told them weeks ago, you know they were listening. That’s why I built Zenisen.</p>
 <button class=primary onclick="view=0;choose(0)">Try the hallway conversation →</button>
 <h3>It started with 200 New Year’s cards.</h3>
 <p>I kept names and little details in a spreadsheet. I wanted to remember when to add “Hugs to Frankie” at the end of a note. I still wanted to write the note myself.</p>
-<p>Alistair is for anyone with a reason to follow up, from a job seeker thanking a mentor to a founder pitching an idea.</p>
+<p>Zenisen is for anyone with a reason to follow up, from a job seeker thanking a mentor to a founder pitching an idea.</p>
 <button onclick="view=0;choose(6)">Follow up with a mentor</button> <button onclick="view=0;choose(7)">Pass along a gift tip</button>
 </article></section>`;return}
 if(view===2){$('app').innerHTML='<section class="intro wide"><div class=label>Session history</div><h1>Activity</h1><article>'+(log.map(([n,a,t])=>'<p><small>'+t+'</small> · <b>'+n+'</b><br>'+a+'</p>').join('<hr>')||'No actions yet. Review a draft or check a gift to start.')+'</article></section>';return}

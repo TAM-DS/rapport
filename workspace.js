@@ -6,10 +6,10 @@ function shorten(text,seconds){
 }
 function welcome(now,name,attention,tasks,football=false){
   const time=now.getHours()<12?'morning':now.getHours()<18?'afternoon':'evening'
-  return 'Good '+time+(name?', '+name:'')+". I’m Alistair. "+
+  return 'Good '+time+(name?', '+name:'')+". I’m "+assistant.current.name+". "+
     (attention?attention+(attention===1?' relationship needs':' relationships need')+' your attention. ':'You’re all caught up. ')+
     (tasks?tasks+(tasks===1?' outstanding commitment. ':' outstanding commitments. '):'No outstanding commitments. ')+
-    (football?'And one football-related condolence. ':'')+'Shall we begin?'
+    (football?'And one football-related condolence. ':'')+assistant.ending
 }
 const shortDemo=[
   'Her daughter’s team took first place. Ask how they celebrated. Save the budget proposal for your meeting.',
@@ -165,6 +165,7 @@ function switchSpace(value){
   else render()
 }
 function personalRequest(text){
+  text=stripAssistant(text)
   const matches=saved().filter(r=>text.toLowerCase().split(/[^\p{L}\p{N}'-]+/u).includes(r.name.toLowerCase().split(' ')[0]))
   if(/\b(brief|elevator|quickly|hallway|executive)\b/i.test(text)){
     if(matches.length!==1){alert('Choose one saved contact and tap Elevator Mode, or say a unique first name.');return}
@@ -198,7 +199,7 @@ function startWorkspace(){
     else render()
   }
   $('setName').onclick=()=>{
-    const name=prompt('How should Alistair address you? This name stays in this browser and is included in audio requests. Leave blank to omit.',preference.get(mine?'personalName':'name')??(mine?'':'Tracy'))
+    const name=prompt('How should '+assistant.current.name+' address you? This name stays in this browser and is included in audio requests. Leave blank to omit.',preference.get(mine?'personalName':'name')??(mine?'':'Tracy'))
     if(name!==null)preference.set(mine?'personalName':'name',name.trim().slice(0,40))
   }
   $('quick').onclose=()=>{

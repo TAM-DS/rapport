@@ -1,57 +1,59 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>∞ Alistair · Remember what matters.</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>∞ Zenisen · Remember what matters.</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#171821;color:#f6f4ff;font:16px/1.5 system-ui;--mint:#7df5bc;--mut:#b2b2ca;--edge:#3b3d50}main,header{max-width:1220px;margin:auto;padding:0 4%}header,nav,.row,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row{justify-content:space-between}header{padding-block:22px;border-bottom:1px solid var(--edge)}strong{font-size:24px;letter-spacing:-1px}strong i{color:var(--mint);font:italic bold 33px Georgia}button,input,select,textarea{font:inherit;color:inherit;background:#1a1b26;border:1px solid #505166;border-radius:9px;padding:10px 14px}button{cursor:pointer;font-weight:600;font-size:14px}nav button{border:0;background:none;color:var(--mut)}button:hover,button.active{background:#33354a;color:white}button.primary{background:var(--mint);color:#122b23}button:disabled{opacity:.45;cursor:default}small,p{color:var(--mut)}small{font-size:13px}.label{font:bold 12px monospace;letter-spacing:1.4px;color:var(--mint);text-transform:uppercase}h1{font:normal clamp(37px,5vw,64px)/1.08 Georgia;letter-spacing:-1.7px;margin:12px 0 16px}h2,h3,p{margin:8px 0 14px}h2{line-height:1.25;font-size:25px}.intro{padding:36px 0 14px}.grid{display:grid;grid-template-columns: .95fr 1.1fr;gap:26px;align-items:start}article{background:#242533;border:1px solid var(--edge);border-radius:18px;padding:26px;min-width:0}.person{display:flex;text-align:left;align-items:center;gap:14px;width:100%;margin:0 0 10px;background:#222330;border:1px solid var(--edge);padding:16px;border-radius:14px}.person.active{border-color:#8d81ec;background:#302e48}.person span:nth-child(2){flex:1}.person small{display:block;font-weight:400;margin-top:4px}.person b{font-size:16px}.avatar{background:#41405e;color:#dfceff;display:grid;place-items:center;height:43px;width:43px;border-radius:50%;font-size:15px}.person:nth-child(even) .avatar{background:#224641;color:var(--mint)}.person em{font:12px system-ui;color:#dfceff}.hero{background:linear-gradient(110deg,#35314d,#27253a);padding:20px;border-radius:14px;margin:18px 0;border-left:4px solid #bc98ff}.hero b{font:23px/1.25 Georgia;display:block;margin:8px 0}.hero p{margin:0;color:#ded9ef}textarea{width:100%;resize:vertical;margin:10px 0;min-height:110px;line-height:1.45}select{font-size:14px}details{margin:18px 0;border-block:1px solid var(--edge);padding:14px 0}summary{cursor:pointer;color:#d6ccff}footer{margin:28px 0 50px}a{color:var(--mint)}.wide{max-width:800px;margin:20px auto}li{margin:10px 0}#msg{color:var(--mint);font-size:14px}input{width:100%;margin-bottom:14px}button:focus-visible{outline:3px solid #ffcf82} @media(max-width:800px){.grid{grid-template-columns:1fr}article{padding:18px}nav{gap:0}nav button{padding:9px}header{gap:6px}.intro{padding-top:22px}.person{padding:10px;margin-bottom:6px}.person em{max-width:65px}}
+:root{--ink:#1c1c1c;--line:#d6d6d6;--orange:#e84a10;--coffee:#4a2c2a;--paper:#f7f6f4;--dark-text:#100804}
 
-body{background:#f8fafc;color:#0f172a;--mut:#475569;--mint:#1d4ed8;--edge:#dbe3ee;font-family:Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui;--mint:var(--orange);--mut:#595350;--edge:var(--line)}main,header{max-width:1220px;margin:auto;padding:0 4%}header,nav,.row,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row{justify-content:space-between}header{padding-block:22px;border-bottom:1px solid var(--edge)}strong{font-size:24px;letter-spacing:-1px}strong i{color:var(--mint);font:italic bold 33px Georgia}button,input,select,textarea{font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 14px}button{cursor:pointer;font-weight:600;font-size:14px}nav button{border:0;background:none;color:var(--mut)}button:hover,button.active{background:var(--coffee);color:white}button.primary{background:var(--mint);color:#100804}button:disabled{opacity:.45;cursor:default}small,p{color:var(--mut)}small{font-size:13px}.label{font:bold 12px monospace;letter-spacing:1.4px;color:var(--mint);text-transform:uppercase}h1{font:normal clamp(37px,5vw,64px)/1.08 Georgia;letter-spacing:-1.7px;margin:12px 0 16px}h2,h3,p{margin:8px 0 14px}h2{line-height:1.25;font-size:25px}.intro{padding:36px 0 14px}.grid{display:grid;grid-template-columns: .95fr 1.1fr;gap:26px;align-items:start}article{background:#fff;border:1px solid var(--edge);border-radius:18px;padding:26px;min-width:0}.person{display:flex;text-align:left;align-items:center;gap:14px;width:100%;margin:0 0 10px;background:#fff;border:1px solid var(--edge);padding:16px;border-radius:14px}.person.active{border-color:var(--orange);background:var(--paper)}.person span:nth-child(2){flex:1}.person small{display:block;font-weight:400;margin-top:4px}.person b{font-size:16px}.avatar{background:#eeeae7;color:var(--coffee);display:grid;place-items:center;height:43px;width:43px;border-radius:50%;font-size:15px}.person:nth-child(even) .avatar{background:var(--paper);color:var(--mint)}.person em{font:12px system-ui;color:var(--coffee)}.hero{background:linear-gradient(110deg,var(--coffee),var(--coffee));padding:20px;border-radius:14px;margin:18px 0;border-left:4px solid var(--orange)}.hero b{font:23px/1.25 Georgia;display:block;margin:8px 0}.hero p{margin:0;color:var(--line)}textarea{width:100%;resize:vertical;margin:10px 0;min-height:110px;line-height:1.45}select{font-size:14px}details{margin:18px 0;border-block:1px solid var(--edge);padding:14px 0}summary{cursor:pointer;color:var(--coffee)}footer{margin:28px 0 50px}a{color:var(--mint)}.wide{max-width:800px;margin:20px auto}li{margin:10px 0}#msg{color:var(--mint);font-size:14px}input{width:100%;margin-bottom:14px}button:focus-visible{outline:3px solid #ffcf82} @media(max-width:800px){.grid{grid-template-columns:1fr}article{padding:18px}nav{gap:0}nav button{padding:9px}header{gap:6px}.intro{padding-top:22px}.person{padding:10px;margin-bottom:6px}.person em{max-width:65px}}
+
+body{background:var(--paper);color:var(--ink);--mut:#595350;--mint:var(--coffee);--edge:var(--line);font-family:Arial,sans-serif}
 [hidden]{display:none!important}
-header{padding-block:14px}strong{display:flex;align-items:center;gap:7px;font-size:26px}strong i{color:#2563eb;font:bold 40px/1 Georgia}
-button,input,textarea,select{background:white;border-color:#ccd7e5}
-button:hover,button.active,nav button.active{color:#1d4ed8;background:#eff6ff}
-button.primary,#talk,#bookOpen,#mic{color:white;background:#2563eb;border:0}
-button.primary:hover,#talk:hover,#mic:hover{background:#1d4ed8;box-shadow:0 0 19px #2563eb70}
-button:focus-visible,select:focus-visible{outline:3px solid #60a5fa}
-#space{font-weight:bold;background:#eef2ff;color:#1e40af}
-#command{margin:20px 0;min-height:120px;background:#0f172a;color:white;border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 24px}
+header{padding-block:14px}strong{display:flex;align-items:center;gap:7px;font-size:26px}strong i{color:var(--orange);font:bold 40px/1 Georgia}
+button,input,textarea,select{background:white;border-color:var(--line)}
+button:hover,button.active,nav button.active{color:var(--coffee);background:#fff1e9}
+button.primary,#talk,#bookOpen,#mic{color:white;background:var(--orange);border:0}
+button.primary:hover,#talk:hover,#mic:hover{background:var(--coffee);box-shadow:0 0 19px #e84a1055}
+button:focus-visible,select:focus-visible{outline:3px solid var(--line)}
+#space{font-weight:bold;background:#f2ebe6;color:var(--coffee)}
+#command{margin:20px 0;min-height:120px;background:var(--ink);color:white;border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 24px}
 #command h1{font:bold 22px/1.2 Arial;letter-spacing:-.6px;margin:0 0 6px}
-#command small{font-size:14px;color:#94a3b8}
+#command small{font-size:14px;color:var(--line)}
 #filters,.triggers,.tools{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
-#filters button{padding:9px 11px;border-radius:24px;font-size:13px;background:#1e293b;border:1px solid #40516b;color:#f8fafc}
-#filters button:before{content:'';display:inline-block;background:#fbbf24;width:7px;height:7px;border-radius:50%;margin-right:6px}
-#filters button:nth-child(2):before{background:#60a5fa}
-#filters button:last-child:before{background:#10b981}
-#filters button[aria-pressed=true],#filters button:hover{border-color:#93c5fd;background:#234274}
+#filters button{padding:9px 11px;border-radius:24px;font-size:13px;background:#292929;border:1px solid #65605e;color:var(--paper)}
+#filters button:before{content:'';display:inline-block;background:var(--orange);width:7px;height:7px;border-radius:50%;margin-right:6px}
+#filters button:nth-child(2):before{background:var(--line)}
+#filters button:last-child:before{background:var(--orange)}
+#filters button[aria-pressed=true],#filters button:hover{border-color:var(--orange);background:var(--coffee)}
 .triggers{flex-direction:column;min-width:175px}
 #talk{padding:12px 18px;display:flex;align-items:center;gap:9px;transition:box-shadow .2s}
 .wave{display:inline-flex;height:21px;align-items:center;gap:2px}
 .wave i{width:3px;background:currentColor;border-radius:3px;height:var(--h)}
-#hello{background:none;border:none;color:#bfdbfe;padding:2px 8px;font-size:13px}
-#voiceWave{color:#2563eb}
+#hello{background:none;border:none;color:var(--line);padding:2px 8px;font-size:13px}
+#voiceWave{color:var(--orange)}
 @keyframes pulse{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 @media(prefers-reduced-motion:no-preference){.wave[data-phase] i{animation:pulse .42s ease-in-out infinite alternate;animation-delay:var(--d)}.wave[data-phase=thinking] i{animation-duration:.8s}.wave[data-phase=speaking] i{animation-duration:.24s}}
 #hello:hover{color:white;text-decoration:underline}
-article,.person{background:white;box-shadow:0 2px 5px #0f172a05;overflow-wrap:anywhere}
+article,.person{background:white;box-shadow:0 2px 5px #1c1c1c08;overflow-wrap:anywhere}
 .person{padding:13px 14px;border-color:var(--edge)}
-.person.active{background:#eff6ff;border-color:#2563eb;box-shadow:inset 3px 0 #2563eb}
-.avatar,.person:nth-child(even) .avatar{background:#dbeafe;color:#1e40af;flex-shrink:0}
-.person:nth-child(3n) .avatar{background:#d1fae5;color:#065f46}
-.person em{color:#334155;font-weight:bold}.person small{color:#475569}
-.hero{background:#e7f9f2;border-left:4px solid #10b981;color:#064e3b}
-.hero p,.hero .label{color:#145645}
+.person.active{background:#fff1e9;border-color:var(--orange);box-shadow:inset 3px 0 var(--orange)}
+.avatar,.person:nth-child(even) .avatar{background:#f6e4d8;color:var(--coffee);flex-shrink:0}
+.person:nth-child(3n) .avatar{background:#eeeae7;color:var(--coffee)}
+.person em{color:#473e39;font-weight:bold}.person small{color:#595350}
+.hero{background:var(--coffee);border-left:4px solid var(--orange);color:#fff}
+.hero p,.hero .label{color:#ffede2}
 .hero b{font:bold 24px/1.2 Georgia}
-summary{color:#1e40af}textarea{font:16px/1.45 Arial;background:#f8fafc}
-nav button{color:#475569;background:none}
-#quiet{accent-color:#2563eb;width:auto;margin:0 5px 0 0}
+summary{color:var(--coffee)}textarea{font:16px/1.45 Arial;background:var(--paper)}
+nav button{color:#595350;background:none}
+#quiet{accent-color:var(--orange);width:auto;margin:0 5px 0 0}
 #tools{font-size:14px}
 #preview{font:22px/1.45 Georgia;overflow-wrap:anywhere}
 #personalList{max-height:65vh;overflow:auto}
 .jump{display:none}
 @media(max-width:1050px){#command{flex-wrap:wrap}#filters{order:3;width:100%}}
 @media(max-width:800px){header{justify-content:center}nav{order:4;justify-content:center;width:100%}nav button{font-size:13px;padding:8px}#command{padding:15px;margin:12px 0}#command h1{font-size:19px}#filters button{padding:8px;font-size:12px}.triggers{flex-direction:row}#talk{padding:10px}.jump{display:block;margin-bottom:10px}#detail{scroll-margin:10px}.grid{grid-template-columns:minmax(0,1fr);gap:12px}.person em{max-width:80px}#list,#personalList{max-height:32vh;overflow:auto}.grid>section{min-width:0}}
-dialog{background:#f8fafc;color:#172053;border:0;border-radius:24px;width:min(94vw,550px);padding:25px;max-height:90dvh}
-dialog::backdrop{background:#171e6799}
-#talk,#mic{background:#2563eb;color:white;padding:13px 19px;border:none}
+dialog{background:var(--paper);color:var(--ink);border:0;border-radius:24px;width:min(94vw,550px);padding:25px;max-height:90dvh}
+dialog::backdrop{background:#1c1c1c99}
+#talk,#mic{background:var(--orange);color:white;padding:13px 19px;border:none}
 #mic.recording{background:#a72917}
-#reply{background:#c8f7df;border-radius:14px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+#reply{background:#f5eae5;border-radius:14px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}
 #voice audio{width:100%}#voice textarea{min-height:75px}#voice p{margin:12px 0}
 #voice button{margin:4px 0}
 #voice select{max-width:100%}
@@ -63,12 +65,12 @@ dialog::backdrop{background:#171e6799}
 #book input[type=checkbox]{width:auto;margin:5px}
 #book .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #book .pair>*{min-width:0}
-.entry{background:white;border:1px solid #d7d7e7;padding:12px;border-radius:12px;margin:7px 0}
+.entry{background:white;border:1px solid var(--line);padding:12px;border-radius:12px;margin:7px 0}
 #book h3{margin-bottom:4px}
 #bookStatus{color:#8c2618;font-weight:bold}
 #book small{display:block}
 #book [hidden], #voice [hidden]{display:none!important}
-#bookOpen{background:#2563eb;color:white}
+#bookOpen{background:var(--orange);color:white}
 @media(max-width:600px){#book .pair{display:block}#book{padding:15px}}
 
 @media(max-width:600px){
@@ -87,7 +89,7 @@ dialog::backdrop{background:#171e6799}
 @media(max-width:360px){#barWave{display:none}#filters button{font-size:10px}}
 
 #conversation{width:min(95vw,620px)}
-#conversation label{display:block;font-size:14px;color:#334155;font-weight:600}
+#conversation label{display:block;font-size:14px;color:#473e39;font-weight:600}
 #conversation select{max-width:100%;margin:5px 0}
 @media(max-width:600px){
  #conversation{padding:16px}
@@ -96,14 +98,14 @@ dialog::backdrop{background:#171e6799}
  #conversation .choices select{display:block;width:100%;padding:9px 5px}
  #conversation #scopeAI{width:100%;padding:9px}
  #conversation #contextText{min-height:104px}
- #conversation #usage{font-weight:600;color:#1d4ed8}
+ #conversation #usage{font-weight:600;color:var(--coffee)}
  #conversation .actions button{padding:10px;font-size:13px}
 }
 #conversation textarea{min-height:68px;margin:6px 0}
 #conversation input[type=checkbox]{width:auto;margin:0 6px 0 0}
 #conversation .turn{padding:12px 15px;border-radius:12px;margin:8px 0;overflow-wrap:anywhere;white-space:pre-wrap}
-#conversation .userText{background:#dbeafe;margin-left:12%}
-#conversation .response{background:#d1fae5;margin-right:6%}
+#conversation .userText{background:#f6e4d8;margin-left:12%}
+#conversation .response{background:#eeeae7;margin-right:6%}
 #thread{max-height:25vh;overflow:auto}
 #chatError{color:#991b1b}
 #usage{margin-top:12px;display:block}
@@ -111,24 +113,57 @@ dialog::backdrop{background:#171e6799}
 #chatStart{margin:8px 0}
 #conversation .actions{gap:7px}
 #conversation button{margin:3px 0}
+
+header strong{font:700 32px Georgia,serif;letter-spacing:-1.3px;color:var(--ink)}
+header strong i{font:normal 43px/1 Georgia;color:var(--orange)}
+nav button.active{background:#efe6e0;color:var(--coffee)}
+button.primary,#bookOpen{background:var(--coffee);color:white}
+button.primary:hover,#bookOpen:hover{background:var(--ink);color:white}
+#talk,#mic,#talk:hover,#mic:hover{background:var(--orange);color:var(--dark-text);font-weight:700}
+#talk:hover,#mic:hover{background:#ff6931;box-shadow:0 0 20px #e84a1055}
+#mic.recording{background:#91240d;color:white}
+#filters button:last-child:before{background:#e4ae87}
+#filters button[aria-pressed=true]{background:white;color:var(--ink);border-color:white}
+#filters button[aria-pressed=true]:before{background:var(--coffee)}
+#command h1{font:700 25px/1.15 Georgia,serif}
+#command small{font:italic 17px/1.2 Georgia,serif}
+#command{background:linear-gradient(110deg,var(--ink) 60%,#30221f)}
+.hero{padding:21px 22px;background:var(--coffee);color:#fff;border-left:4px solid var(--orange)}
+.hero p,.hero .label{color:#f8e5dc}
+.hero b{letter-spacing:-.3px}
+.person.active .avatar{background:var(--coffee);color:white}
+.person.active{color:var(--ink)}
+.person em{color:var(--coffee)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+@media(max-width:600px){header strong{font-size:23px}header strong i{font-size:32px}#command h1{font-size:17px}#command small{font-size:13px}#talk{padding:10px 8px}}
+#assistantSettings{font-size:13px;max-width:100%;overflow-wrap:anywhere;background:#fff;border:1px solid var(--edge);color:var(--coffee)}
+#personalize{width:min(94vw,480px);max-height:92dvh;background:#fff;color:var(--ink);border:0;border-radius:20px;padding:22px}
+#personalize::backdrop{background:#1c1c1c99}
+#personalize label,#voiceDisclosure{display:block;margin:12px 0;font-size:14px}
+#personalize input,#personalize select{display:block;width:100%;margin:5px 0 0;padding:10px;background:var(--paper);color:var(--ink);border:1px solid #aaa;border-radius:9px}
+#personalize h2{font: bold 26px Georgia;margin:0}
+#sampleLine{background:var(--coffee);color:white;font:19px/1.35 Georgia;border-radius:12px;border-left:4px solid var(--orange);padding:16px;overflow-wrap:anywhere}
+#assistantStatus{margin:12px 0;color:var(--coffee)}
+#talkName,#voiceTitle,#aiTitle,#quickTitle,#chatStart,#sendChat{overflow-wrap:anywhere;min-width:0}
+#talkName{max-width:16ch}
 </style>
-<header><strong><i>∞</i> Alistair</strong>
+<header><strong><i>∞</i> Zenisen</strong>
 <select id=space aria-label="Workspace"><option value=demo>Demo Workspace</option><option value=mine>My Workspace</option></select>
-<nav id=nav></nav><label id=tools><input type=checkbox id=quiet>Discretion</label>
+<button id=assistantSettings>Assistant · Reginald</button><nav id=nav></nav><label id=tools><input type=checkbox id=quiet>Discretion</label>
 <button class=primary id=bookOpen hidden>My contacts</button></header>
 <main>
 <section id=command>
 <div><h1 id=dayTitle>Your briefing</h1><small><em>Remember what matters.</em></small></div>
 <div id=filters role=group aria-label="Filter people"></div>
-<div class=triggers><button id=talk><span id=barWave class=wave aria-hidden=true></span>Talk to Alistair</button><button id=hello>Hear my greeting</button></div>
+<div class=triggers><button id=talk><span id=barWave class=wave aria-hidden=true></span>Talk to <span id=talkName>Reginald</span></button><button id=hello>Hear my greeting</button></div>
 </section>
 <div id=app></div>
 <footer class=row><button id=setName>Greeting name</button><small id=scope></small><button id=reset onclick="resetDemo()">Reset demo</button></footer></main>
 <dialog id=quick aria-labelledby=quickTitle>
-<div class=row><h2 id=quickTitle>Alistair’s briefing</h2><button onclick="$('quick').close()">Close</button></div>
+<div class=row><h2 id=quickTitle>Reginald’s briefing</h2><button onclick="$('quick').close()">Close</button></div>
 <label>Length <select id=length><option value=15>Elevator · 15s</option><option value=30>Hallway · 30s</option><option value=60>Executive · 60s</option></select></label>
 <p id=preview></p>
-<small>Approximate length. Playback sends the displayed text to ElevenLabs.</small>
+<small>Approximate length. Only ElevenLabs voices send the displayed text to ElevenLabs.</small>
 <p><button class=primary id=playQuick>Play briefing</button></p>
 </dialog>
 <dialog id=book aria-labelledby=bookTitle>
@@ -157,7 +192,7 @@ dialog::backdrop{background:#171e6799}
 <button class=primary id=savePerson>Approve &amp; save</button> <button type=button id=cancelPerson>Discard</button> <button type=button id=deletePerson>Delete contact</button>
 </form></dialog>
 <dialog id=conversation aria-labelledby=aiTitle>
-<div class=row><h2 id=aiTitle>Ask Alistair</h2><button id=endChat>Close</button></div>
+<div class=row><h2 id=aiTitle>Ask Reginald</h2><button id=endChat>Close</button></div>
 <div class="actions choices">
 <label>Mode <select id=purpose><option>Ask</option><option>Brief</option><option>Rehearse</option></select></label>
 <label>Tone <select id=chatTone><option>Friendly</option><option>Professional</option><option>Playful</option></select></label>
@@ -165,28 +200,42 @@ dialog::backdrop{background:#171e6799}
 <label>Share with OpenAI <select id=scopeAI></select></label>
 <details id=inspect><summary id=contextSummary>Review context</summary>
 <textarea id=contextText aria-label="Context sent to OpenAI" maxlength=4800></textarea>
-<small>Remove anything you don’t want to share. Changing context clears this conversation.</small></details>
+<small>The assistant name is included. Remove anything you don’t want to share. Changing context clears this conversation.</small></details>
 <div id=thread aria-live=polite></div>
 <label id=askLabel>Question<textarea id=question maxlength=1200></textarea></label>
 <div class=actions>
-<button id=chatMic>● Dictate</button><button id=sendChat class=primary>Ask Alistair</button>
+<button id=chatMic>● Dictate</button><button id=sendChat class=primary>Ask Reginald</button>
 <button hidden id=replay>Hear reply</button><button id=clearChat>Clear</button></div>
 <p role=status id=chatError></p>
 <small id=usage></small>
 <label><input id=autoTurn type=checkbox>Voice turns · Ask and read aloud after dictation</label>
-<small>OpenAI receives your question, chosen context and up to three prior exchanges. ElevenLabs receives submitted audio and replies you play. Check suggestions before acting. Nothing is sent to contacts.</small>
+<small>OpenAI receives the assistant name, your question, chosen context and up to three prior exchanges. ElevenLabs receives submitted audio and text played with ElevenLabs voices. Check suggestions before acting. Nothing is sent to contacts.</small>
 
 </dialog>
 <dialog id="voice" aria-labelledby="voiceTitle">
-<div class=row><h2 id=voiceTitle>Talk to Alistair</h2><button id=closeVoice>Close</button></div>
-<button hidden id=chatStart class=primary>Ask Alistair · OpenAI</button> <span class=wave id=voiceWave aria-hidden=true></span>
+<div class=row><h2 id=voiceTitle>Talk to Reginald</h2><button id=closeVoice>Close</button></div>
+<button hidden id=chatStart class=primary>Ask Reginald · OpenAI</button> <span class=wave id=voiceWave aria-hidden=true></span>
 <label id=aboutWho>About <select id=who></select></label>
-<p id=examples>Try “Alistair, Elena, quickly”, “What should I say?” or “Remember that I promised a proposal Friday.”</p>
-<p id=voiceHelp></p><small>Recording stops after 30 seconds. ElevenLabs receives submitted audio and spoken reply text. Voice uses API credits.</small>
+<p id=examples>Try “Reginald, Elena, quickly”, “What should I say?” or “Remember that I promised a proposal Friday.”</p>
+<p id=voiceHelp></p><small>Recording stops after 30 seconds. ElevenLabs receives submitted audio and text played with ElevenLabs voices. Voice uses API credits.</small>
 <div class=actions><button id=mic>● Start talking</button><button id=readBrief>Hear briefing</button><button hidden id=cancelTurn>Cancel</button></div>
 <div role=status id=voiceState></div><p id=heard></p>
 <div id=reply hidden></div><audio id=player controls hidden></audio>
 <div hidden id=review><label>Review note for <b id=target></b><textarea id=note maxlength=450></textarea></label>
 <button class=primary id=saveNote>Save for this session</button> <button id=keepNote>Review for My contacts</button> <button id=discard>Discard</button></div>
 <details id=sessionNotes><summary>Session notes</summary><div id=memory></div><button id=forget>Clear these notes</button></details>
-</dialog><script src="app.js"></script><script src="voice.js"></script><script src="book.js"></script><script src="workspace.js"></script><script src="conversation.js"></script></html>
+</dialog><dialog id=personalize aria-labelledby=settingsTitle>
+<form id=assistantForm>
+<div class=row><h2 id=settingsTitle>Your assistant</h2><button type=button id=cancelSettings>Cancel</button></div>
+<label>Assistant name<input id=assistantName required maxlength=24 autocomplete=off></label>
+<label>Personality<select id=personality><option>Friendly</option><option>Professional</option><option>Playful</option></select></label>
+<label>Accent<select id=accent></select></label>
+<label>Voice<select id=voiceChoice></select></label>
+<button type=button id=loadVoices>Load my ElevenLabs voices</button>
+<p id=sampleLine></p>
+<button type=button id=hearSample>Hear preview</button>
+<small id=voiceDisclosure>Accents depend on installed English voices and your ElevenLabs library. ElevenLabs previews send the sample text and use credits. Your assistant name is shared when you ask OpenAI.</small>
+<div role=status id=assistantStatus></div>
+<div class=row><button type=button id=restoreSettings>Restore defaults</button><button class=primary>Save assistant</button></div>
+</form></dialog>
+<script src="assistant.js"></script><script src="app.js"></script><script src="voice.js"></script><script src="book.js"></script><script src="workspace.js"></script><script src="conversation.js"></script></html>
